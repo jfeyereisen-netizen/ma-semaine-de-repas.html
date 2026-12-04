@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma semaine de repas — Menu de saison &amp; Liste de courses</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --bg-subtle: #F2ECE1;
+      --surface: #FFFDF9;
+      --surface-hover: #FBF8F2;
+      --border: #E4DACB;
+      --border-strong: #CFC1AD;
+      --ink: #1E2922;
+      --ink-muted: #5A665E;
+      --ink-light: #7D8880;
+      --sage: #365E44;
+      --sage-hover: #2A4B35;
+      --sage-soft: #EAF1EC;
+      --sage-border: #C4D8CA;
+      --terracotta: #C25934;
+      --terracotta-hover: #A64827;
+      --terracotta-soft: #FCEFE9;
+      --terracotta-border: #ECC5B5;
+      --ochre: #A9721B;
+      --ochre-soft: #FBF3E4;
+      --shadow-sm: 0 1px 3px rgba(30, 41, 34, 0.05), 0 1px 2px rgba(30, 41, 34, 0.04);
+      --shadow-md: 0 6px 20px rgba(30, 41, 34, 0.06), 0 2px 6px rgba(30, 41, 34, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Header & Controls */
+    .masthead {
+      background: linear-gradient(180deg, #F5EFE4 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px 24px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 6px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .brand-subtitle {
+      margin: 6px 0 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    /* Season Selector */
+    .season-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .season-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+
+    .season-btn:hover {
+      color: var(--ink);
+      background: var(--bg-subtle);
+    }
+
+    .season-btn.is-active {
+      background: var(--sage);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(30, 41, 34, 0.18);
+    }
+
+    .season-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Controls Card */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px 28px;
+    }
+
+    .controls-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px 28px;
+      flex: 1;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .stepper-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      transition: all 0.15s ease;
+    }
+
+    .stepper-btn:hover:not(:disabled) {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .stepper-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .stepper-value {
+      min-width: 102px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    /* Filter Chips */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage-hover);
+      font-weight: 600;
+    }
+
+    .filter-chip .chip-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip[aria-pressed="true"] .chip-check {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .controls-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--terracotta);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(194, 89, 52, 0.25);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .mobile-jump-bar {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .mobile-jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--sage);
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 7px 12px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      border-radius: 999px;
+    }
+
+    /* Main Workspace Layout */
+    .main-content {
+      padding: 26px 20px 60px;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--sage);
+      border-radius: 6px;
+    }
+
+    .text-link-btn:hover {
+      background: var(--sage-soft);
+    }
+
+    /* Alert Banner for fallback */
+    .notice-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: var(--radius-md);
+      background: var(--ochre-soft);
+      border: 1px solid #E5CFA2;
+      color: #6E4A0F;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+
+    .notice-banner[hidden] {
+      display: none;
+    }
+
+    /* Day Cards */
+    .week-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .day-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .day-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 8px;
+    }
+
+    .day-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .day-name {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      border: 1px solid var(--terracotta-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .prep-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-list {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid var(--sage-border);
+    }
+
+    .tag-pill.is-fallback {
+      background: var(--ochre-soft);
+      color: #825610;
+      border-color: #E5CFA2;
+    }
+
+    .dish-title {
+      margin: 4px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .dish-summary {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .day-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-recipe-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      background: var(--sage-soft);
+      color: var(--sage-hover);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s ease;
+    }
+
+    .btn-recipe-toggle:hover {
+      background: #DCE8E0;
+    }
+
+    .btn-recipe-toggle svg {
+      transition: transform 0.2s ease;
+    }
+
+    .btn-recipe-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+
+    .btn-swap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: all 0.15s ease;
+    }
+
+    .btn-swap:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    /* Expandable Short Recipe */
+    .recipe-drawer {
+      margin-top: 14px;
+      padding: 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .recipe-drawer[hidden] {
+      display: none;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 18px 24px;
+    }
+
+    .recipe-subhead {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sage);
+    }
+
+    .recipe-ingredients {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+    }
+
+    .recipe-ingredients li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 4px;
+      border-bottom: 1px dotted var(--border);
+    }
+
+    .recipe-ingredients li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ing-qty {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recipe-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .recipe-steps li::marker {
+      color: var(--terracotta);
+      font-weight: 700;
+    }
+
+    /* Shopping List Panel */
+    .shopping-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 18px;
+    }
+
+    .shopping-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .shopping-progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .shopping-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-count {
+      font-weight: 600;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-bar-track {
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    .shopping-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0 14px;
+      margin-bottom: 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .print-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border: 1px solid var(--sage);
+      border-radius: var(--radius-sm);
+      background: var(--sage);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--sage-hover);
+    }
+
+    .print-menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .print-menu-toggle input {
+      accent-color: var(--sage);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Aisles */
+    .aisles-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .aisle-group {
+      break-inside: avoid;
+    }
+
+    .aisle-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--bg);
+      border-left: 3px solid var(--sage);
+      border-radius: 4px 8px 8px 4px;
+      margin-bottom: 6px;
+    }
+
+    .aisle-name {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+    }
+
+    .aisle-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grocery-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .grocery-item {
+      border-bottom: 1px solid #F0E9DE;
+    }
+
+    .grocery-item:last-child {
+      border-bottom: none;
+    }
+
+    .grocery-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 6px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.12s ease;
+    }
+
+    .grocery-label:hover {
+      background: var(--bg);
+    }
+
+    .grocery-checkbox {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      accent-color: var(--sage);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .grocery-name {
+      flex: 1;
+      font-size: 14px;
+      color: var(--ink);
+      transition: color 0.15s ease;
+    }
+
+    .grocery-qty {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--sage-hover);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grocery-item.is-checked .grocery-name,
+    .grocery-item.is-checked .grocery-qty {
+      text-decoration: line-through;
+      color: var(--ink-light);
+    }
+
+    .print-only-header,
+    .print-only-menu {
+      display: none;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12.5px;
+      color: var(--ink-light);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Focus rings */
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--terracotta);
+      outline-offset: 2px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .shopping-panel {
+        position: static;
+      }
+
+      .mobile-jump-bar {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .masthead {
+        padding: 20px 14px 18px;
+      }
+
+      .main-content {
+        padding: 18px 14px 44px;
+      }
+
+      .controls-panel {
+        padding: 14px 16px;
+      }
+
+      .season-bar {
+        width: 100%;
+        overflow-x: auto;
+        justify-content: space-between;
+      }
+
+      .season-btn {
+        padding: 6px 10px;
+        font-size: 12.5px;
+        flex: 1;
+        justify-content: center;
+      }
+
+      .recipe-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-card {
+        padding: 15px 16px;
+      }
+
+      .shopping-panel {
+        padding: 16px;
+      }
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      @page {
+        margin: 14mm 14mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        font-size: 11pt;
+        line-height: 1.35;
+      }
+
+      .masthead,
+      .menu-column,
+      .shopping-progress-wrap,
+      .shopping-actions-bar,
+      .app-footer,
+      .mobile-jump-bar,
+      .no-print {
+        display: none !important;
+      }
+
+      .main-content {
+        padding: 0 !important;
+      }
+
+      .layout-grid {
+        display: block !important;
+      }
+
+      .shopping-panel {
+        position: static !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+      }
+
+      .shopping-top {
+        display: none !important;
+      }
+
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 8px;
+        margin-bottom: 14px;
+      }
+
+      .print-only-header h1 {
+        margin: 0 0 4px;
+        font-family: var(--font-serif);
+        font-size: 18pt;
+        color: #000000;
+      }
+
+      .print-only-meta {
+        margin: 0;
+        font-size: 10pt;
+        color: #222222;
+      }
+
+      .print-only-menu.is-included {
+        display: block !important;
+        margin-bottom: 16px;
+        padding: 10px 12px;
+        border: 1px solid #000000;
+        border-radius: 4px;
+        break-inside: avoid;
+      }
+
+      .print-only-menu h2 {
+        margin: 0 0 8px;
+        font-family: var(--font-serif);
+        font-size: 12pt;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .print-menu-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: 9.5pt;
+      }
+
+      .print-menu-grid strong {
+        font-weight: 700;
+      }
+
+      .aisles-container {
+        display: block !important;
+        column-count: 2;
+        column-gap: 24px;
+      }
+
+      .aisle-group {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 14px;
+      }
+
+      .aisle-header {
+        background: #FFFFFF !important;
+        border-left: none !important;
+        border-bottom: 1.5px solid #000000;
+        border-radius: 0 !important;
+        padding: 3px 0 !important;
+        margin-bottom: 4px;
+      }
+
+      .aisle-name {
+        font-size: 11pt;
+        color: #000000 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .aisle-count {
+        color: #000000 !important;
+      }
+
+      .grocery-item {
+        border-bottom: 1px dotted #BBBBBB;
+      }
+
+      .grocery-label {
+        padding: 3px 0 !important;
+        gap: 8px;
+      }
+
+      .grocery-checkbox {
+        display: none !important;
+      }
+
+      .grocery-label::before {
+        content: "☐";
+        font-size: 12pt;
+        line-height: 1;
+        color: #000000;
+        flex-shrink: 0;
+      }
+
+      .grocery-item.is-checked .grocery-label::before {
+        content: "☑";
+      }
+
+      .grocery-name,
+      .grocery-qty {
+        color: #000000 !important;
+        font-size: 10pt;
+      }
+
+      .grocery-item.is-checked .grocery-name,
+      .grocery-item.is-checked .grocery-qty {
+        text-decoration: line-through;
+        color: #444444 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-top">
+        <div>
+          <div class="brand-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/>
+              <path d="M9 21h6"/>
+            </svg>
+            Planificateur culinaire de saison
+          </div>
+          <h1 class="brand-title">Ma semaine de repas</h1>
+          <p class="brand-subtitle">7 dîners de saison équilibrés, recettes courtes et liste de courses prête par rayon.</p>
+        </div>
+
+        <div class="season-bar" role="group" aria-label="Saison">
+          <button type="button" class="season-btn" data-season="printemps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V9m-4.5 3a4.5 4.5 0 1 0 4.5 4.5M7.5 12H9m3 4.5a4.5 4.5 0 1 0 4.5-4.5M12 16.5V15m4.5-3H15"/><circle cx="12" cy="12" r="2"/></svg>
+            Printemps
+          </button>
+          <button type="button" class="season-btn" data-season="ete">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            Été
+          </button>
+          <button type="button" class="season-btn" data-season="automne">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            Automne
+          </button>
+          <button type="button" class="season-btn" data-season="hiver">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+            Hiver
+          </button>
+        </div>
+      </div>
+
+      <section class="controls-panel" aria-label="Paramètres du menu">
+        <div class="controls-left">
+          <div class="control-group">
+            <span class="control-label">Convives</span>
+            <div class="stepper" role="group" aria-label="Nombre de personnes">
+              <button type="button" class="stepper-btn" id="people-dec" aria-label="Retirer une personne">−</button>
+              <span class="stepper-value" id="people-display" aria-live="polite">2 personnes</span>
+              <button type="button" class="stepper-btn" id="people-inc" aria-label="Ajouter une personne">+</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Mes envies</span>
+            <div class="chips-row" role="group" aria-label="Préférences alimentaires">
+              <button type="button" class="filter-chip" data-tag="vegetarien" aria-pressed="false">
+                <span class="chip-check" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg>
+                </span>
+                Végétarien
+              </button>
+              <button type="button" class="filter-chip" data-tag="rapide" aria-pressed="false">
+                <span class="chip-check" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg>
+                </span>
+                Rapide (≤ 20 min)
+              </button>
+              <button type="button" class="filter-chip" data-tag="petit_budget" aria-pressed="false">
+                <span class="chip-check" aria-hidden="true">
+                  <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 6.5 4.8 9.2 10 3"/></svg>
+                </span>
+                Petit budget
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-actions">
+          <button type="button" class="btn-primary" id="regenerate-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+              <path d="M16 16h5v5"/>
+            </svg>
+            Nouvelle semaine
+          </button>
+        </div>
+      </section>
+
+      <div class="mobile-jump-bar">
+        <a href="#liste-courses" class="mobile-jump-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Aller à la liste de courses (<span id="mobile-grocery-count">0</span>)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container layout-grid">
+      <!-- 7-Day Dinner Column -->
+      <section class="menu-column" aria-labelledby="menu-heading">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="menu-heading">Dîners de la semaine</h2>
+            <div class="section-meta" id="menu-subtitle">7 idées de saison</div>
+          </div>
+          <button type="button" class="text-link-btn" id="toggle-all-recipes-btn">Tout déplier</button>
+        </div>
+
+        <div class="notice-banner" id="fallback-notice" role="status" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:1px;">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="fallback-notice-text"></span>
+        </div>
+
+        <div class="week-list" id="week-list"></div>
+      </section>
+
+      <!-- Shopping List Column -->
+      <aside class="shopping-panel" id="liste-courses" aria-labelledby="shopping-heading">
+        <div class="print-only-header">
+          <h1>Liste de courses — Ma semaine de repas</h1>
+          <p class="print-only-meta" id="print-meta"></p>
+        </div>
+
+        <div class="print-only-menu" id="print-only-menu">
+          <h2>Menu de la semaine</h2>
+          <ul class="print-menu-grid" id="print-menu-list"></ul>
+        </div>
+
+        <div class="shopping-top">
+          <h2 class="section-title" id="shopping-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            Liste de courses
+          </h2>
+          <span class="section-meta" id="shopping-people-note">Pour 2 personnes</span>
+        </div>
+
+        <div class="shopping-progress-wrap">
+          <div class="shopping-progress-row">
+            <span>Progression</span>
+            <span class="progress-count" id="progress-text">0 / 0 cochés</span>
+          </div>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="shopping-actions-bar">
+          <div class="print-controls">
+            <button type="button" class="btn-print" id="print-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              Imprimer la liste
+            </button>
+            <label class="print-menu-toggle">
+              <input type="checkbox" id="include-menu-print" checked>
+              Inclure le menu
+            </label>
+          </div>
+          <button type="button" class="btn-secondary" id="uncheck-all-btn" disabled>Tout décocher</button>
+        </div>
+
+        <div class="aisles-container" id="aisles-container"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    Ma semaine de repas — Application autonome 100 % hors ligne, aucun compte ni connexion requis.
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const RECIPES = [{"id":"veloute-potimarron-coco-express","title":"Velouté express de potimarron au lait de coco","seasons":["automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Un velouté onctueux et réconfortant au potimarron, adouci au lait de coco et relevé d'une pointe de curry.","steps":["Coupez le potimarron en petits dés sans l'éplucher (sa peau devient tendre à la cuisson) et émincez l'oignon jaune.","Faites revenir l'oignon 3 minutes dans l'huile d'olive avec le curry doux, puis ajoutez le potimarron et le bouillon de légumes.","Laissez mijoter à couvert 12 minutes jusqu'à ce que les dés soient bien tendres.","Mixez finement avec le lait de coco, salez, poivrez et servez bien chaud."],"ingredients":[{"name":"Potimarron","qtyPerPerson":250,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Bouillon de légumes","qtyPerPerson":180,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Lait de coco","qtyPerPerson":60,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Curry doux","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"oeufs-cocotte-epinards-chevre","title":"Œufs cocotte aux épinards et chèvre frais","seasons":["automne","hiver","printemps"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":15,"summary":"Des œufs cuits tout doux sur un lit d'épinards à la crème et de chèvre fondant, à déguster avec du pain grillé.","steps":["Préchauffez le four à 200 °C. Faites tomber les épinards 3 minutes à la poêle avec une noisette de beurre et l'ail haché.","Répartissez les épinards dans des ramequins, ajoutez la crème fraîche et émiettez le fromage de chèvre.","Cassez un œuf par personne par-dessus, salez, poivrez et enfournez 8 à 10 minutes au bain-marie jusqu'à ce que le blanc soit pris.","Servez immédiatement avec des mouillettes de pain de campagne grillé."],"ingredients":[{"name":"Épinards frais","qtyPerPerson":100,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Œuf","qtyPerPerson":2,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":40,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Fromage de chèvre (bûche)","qtyPerPerson":35,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pain de campagne","qtyPerPerson":2,"unit":"tranche","aisle":"Boulangerie"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poelee-champignons-ail-oeuf-mollet","title":"Poêlée de champignons persillés et œuf mollet","seasons":["automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":18,"summary":"Des champignons de Paris bien dorés à l'ail et au persil, coiffés d'un œuf mollet coulant sur tartine grillée.","steps":["Plongez les œufs 6 minutes dans une casserole d'eau frémissante, puis rafraîchissez-les dans l'eau froide.","Faites sauter les champignons émincés à feu vif dans le beurre et l'huile d'olive pendant 8 minutes.","Ajoutez l'ail haché et le persil frais en fin de cuisson, salez et poivrez.","Déposez la poêlée sur des tranches de pain grillé et posez l'œuf mollet écalé par-dessus."],"ingredients":[{"name":"Champignons de Paris","qtyPerPerson":200,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Œuf","qtyPerPerson":1,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pain de campagne","qtyPerPerson":2,"unit":"tranche","aisle":"Boulangerie"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"dahl-lentilles-corail-epinards","title":"Dahl crémeux de lentilles corail aux épinards","seasons":["automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Un mijoté express et parfumé aux lentilles corail, tomates, lait de coco et épices douces.","steps":["Faites revenir l'oignon émincé et l'ail haché dans l'huile d'olive avec le curry doux et le cumin 3 minutes.","Ajoutez les lentilles corail rincées, les tomates concassées, le lait de coco et un peu d'eau à hauteur.","Laissez mijoter à feu moyen 12 minutes en remuant régulièrement jusqu'à obtenir une texture onctueuse.","Incorporez les épinards frais 2 minutes avant de servir bien chaud."],"ingredients":[{"name":"Oignon jaune","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Épinards frais","qtyPerPerson":60,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Lentilles corail","qtyPerPerson":80,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Lait de coco","qtyPerPerson":75,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Curry doux","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"polenta-cremeuse-champignons","title":"Polenta crémeuse aux champignons et thym","seasons":["automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":15,"summary":"Une polenta fondante au parmesan surmontée d'une poêlée forestière parfumée au thym frais.","steps":["Faites sauter les champignons émincés à la poêle dans l'huile d'olive avec l'ail et le thym pendant 8 minutes.","Portez le bouillon de légumes et le lait à frémissement, versez la polenta en pluie et remuez 4 minutes à feu doux.","Hors du feu, incorporez le beurre et le parmesan râpé, salez et poivrez.","Servez la polenta bien chaude nappée des champignons poêlés."],"ingredients":[{"name":"Champignons de Paris","qtyPerPerson":150,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Lait","qtyPerPerson":120,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":25,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Polenta","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":150,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"croque-fondant-poireaux-gruyere","title":"Croque-monsieur fondant aux poireaux et gruyère","seasons":["automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Une version végétarienne et gourmande du bistrot français, garnie de fondue de poireaux et gruyère doré.","steps":["Émincez finement les poireaux et faites-les fondre 8 minutes à la poêle dans le beurre avec une pincée de muscade.","Hors du feu, liez les poireaux avec la crème fraîche et la moutarde de Dijon, salez et poivrez.","Garnissez les tranches de pain de campagne avec la fondue de poireaux et le gruyère râpé, puis refermez en croques.","Faites dorer à la poêle ou sous le gril 5 minutes de chaque côté et servez avec le mesclun."],"ingredients":[{"name":"Poireau","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":40,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":15,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":30,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Gruyère râpé","qtyPerPerson":45,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pain de campagne","qtyPerPerson":2,"unit":"tranche","aisle":"Boulangerie"},{"name":"Moutarde de Dijon","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Muscade","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"veloute-carottes-cumin-croutons","title":"Velouté de carottes au cumin et croûtons dorés","seasons":["automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Un grand classique d'hiver velouté et doux, réchauffé par le cumin et servi avec des croûtons croustillants.","steps":["Coupez les carottes et les pommes de terre en fines rondelles pour une cuisson rapide, puis émincez l'oignon.","Faites suer l'oignon et le cumin dans l'huile d'olive 2 minutes, ajoutez les légumes et couvrez avec le bouillon.","Laissez cuire à couvert 12 minutes, puis mixez avec la crème fraîche jusqu'à texture lisse.","Servez bien chaud avec le pain de campagne coupé en dés et doré à la poêle."],"ingredients":[{"name":"Carotte","qtyPerPerson":2,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Pomme de terre","qtyPerPerson":80,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Crème fraîche","qtyPerPerson":30,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Bouillon de légumes","qtyPerPerson":200,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Pain de campagne","qtyPerPerson":1,"unit":"tranche","aisle":"Boulangerie"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"gnocchis-poeles-epinards-parmesan","title":"Gnocchis dorés aux épinards, ail et parmesan","seasons":["automne","hiver","printemps"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":15,"summary":"Des gnocchis croustillants à l'extérieur et moelleux à cœur, enrobés d'épinards frais et de parmesan.","steps":["Faites dorer les gnocchis directement à la poêle dans l'huile d'olive et le beurre pendant 7 à 8 minutes.","Ajoutez l'ail écrasé et les feuilles d'épinards frais, puis mélangez 2 minutes jusqu'à ce qu'elles tombent.","Versez la crème fraîche, saupoudrez de parmesan râpé, salez et poivrez.","Mélangez une dernière minute sur feu doux et servez aussitôt."],"ingredients":[{"name":"Épinards frais","qtyPerPerson":80,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":35,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":25,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Gnocchis","qtyPerPerson":150,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"rostis-pommes-de-terre-salade","title":"Galettes de pommes de terre croustillantes et mesclun","seasons":["automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Des röstis bien dorés à la ciboulette, accompagnés d'un œuf au plat et d'une salade verte moutardée.","steps":["Râpez grossièrement les pommes de terre et pressez-les dans un torchon pour retirer l'excédent d'eau.","Mélangez avec la farine, la ciboulette ciselée, du sel et du poivre, puis formez de fines galettes.","Faites cuire les galettes 5 minutes de chaque côté dans une poêle chaude avec l'huile et le beurre.","Faites cuire les œufs au plat à côté et servez avec le mesclun assaisonné à la moutarde."],"ingredients":[{"name":"Pomme de terre","qtyPerPerson":220,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":40,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Œuf","qtyPerPerson":1,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Farine de blé","qtyPerPerson":10,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Ciboulette fraîche","qtyPerPerson":3,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Moutarde de Dijon","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"pates-creme-potimarron-muscade","title":"Pâtes à la crème de potimarron et muscade","seasons":["automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Une sauce veloutée au potimarron, crème et noix de muscade qui enrobe généreusement des pâtes al dente.","steps":["Coupez le potimarron en petits cubes et faites-les cuire 10 minutes dans une casserole avec l'oignon émincé et le bouillon.","Pendant ce temps, faites cuire les pâtes al dente dans un grand volume d'eau salée.","Mixez le potimarron avec la crème fraîche et la muscade pour obtenir une sauce bien lisse.","Enrobez les pâtes égouttées de cette sauce et servez avec du parmesan râpé."],"ingredients":[{"name":"Potimarron","qtyPerPerson":150,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Crème fraîche","qtyPerPerson":40,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":20,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":100,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Muscade","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"pates-citron-ail-parmesan","title":"Spaghetti al limone, ail doux et persil frais","seasons":["printemps","ete","automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":15,"summary":"Des pâtes express et lumineuses relevées au jus et zeste de citron, ail doré et parmesan.","steps":["Faites cuire les pâtes dans l'eau bouillante salée en conservant un peu d'eau de cuisson.","Dans une grande poêle, faites dorer doucement l'ail émincé dans l'huile d'olive et le beurre sans le brûler.","Ajoutez les pâtes égouttées, le jus et le zeste de citron, ainsi que 2 cuillères d'eau de cuisson.","Hors du feu, mélangez avec le parmesan râpé et le persil frais ciselé."],"ingredients":[{"name":"Citron","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":25,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":90,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"omelette-fines-herbes-mesclun","title":"Omelette baveuse aux fines herbes et mesclun","seasons":["printemps","ete"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":12,"summary":"Une omelette moelleuse parfumée au persil et à la ciboulette, servie avec une salade croquante.","steps":["Battez les œufs avec le lait, la ciboulette et le persil ciselés, du sel et du poivre.","Faites fondre le beurre dans une poêle à feu moyen-vif et versez les œufs battus.","Ramenez doucement les bords vers le centre pendant 3 minutes jusqu'à obtenir une omelette baveuse, puis pliez-la.","Servez aussitôt avec le pain de campagne et le mesclun assaisonné à l'huile d'olive et au vinaigre balsamique."],"ingredients":[{"name":"Salade verte (mesclun)","qtyPerPerson":50,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Œuf","qtyPerPerson":2.5,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Lait","qtyPerPerson":20,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pain de campagne","qtyPerPerson":1.5,"unit":"tranche","aisle":"Boulangerie"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Ciboulette fraîche","qtyPerPerson":3,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Vinaigre balsamique","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"tartines-chevre-radis-ciboulette","title":"Tartines de pain grillé au chèvre frais et radis roses","seasons":["printemps","ete"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":10,"summary":"Un dîner léger et croquant sur tranches de pain grillées, garnies de chèvre crémeux, radis et herbes.","steps":["Faites toaster les tranches de pain de campagne au grille-pain ou au four.","Écrasez le fromage de chèvre à la fourchette avec la ciboulette ciselée, un filet d'huile d'olive et du poivre.","Tartinez généreusement le pain tiède et disposez les radis roses coupés en fines rondelles par-dessus.","Servez avec la salade verte arrosée d'un trait de jus de citron."],"ingredients":[{"name":"Radis roses","qtyPerPerson":70,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":50,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Fromage de chèvre (bûche)","qtyPerPerson":60,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pain de campagne","qtyPerPerson":2,"unit":"tranche","aisle":"Boulangerie"},{"name":"Ciboulette fraîche","qtyPerPerson":3,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"riz-saute-petits-pois-oeuf","title":"Riz sauté aux petits pois, oignon et œuf brouillé","seasons":["printemps","ete"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":18,"summary":"Un bol complet et coloré de riz sauté à la poêle avec des petits pois croquants et une touche de sauce soja.","steps":["Faites cuire le riz basmati 10 minutes dans l'eau bouillante salée, puis égouttez-le.","Faites revenir l'oignon émincé et les petits pois 4 minutes dans une grande poêle huilée.","Poussez les légumes sur le côté, cassez les œufs et brouillez-les rapidement avant de tout mélanger.","Ajoutez le riz cuit et la sauce soja, faites sauter 2 minutes à feu vif et servez."],"ingredients":[{"name":"Petits pois","qtyPerPerson":90,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Œuf","qtyPerPerson":1,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Riz basmati","qtyPerPerson":80,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sauce soja","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poelee-courgettes-pois-chiches-cumin","title":"Poêlée de courgettes et pois chiches au cumin","seasons":["printemps","ete"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Des courgettes dorées et des pois chiches parfumés au cumin et citron, servis sur une semoule moelleuse.","steps":["Faites gonfler la semoule de couscous 5 minutes dans son volume d'eau bouillante salée avec un filet d'huile d'olive.","Coupez les courgettes en demi-rondelles et faites-les dorer 8 minutes à feu vif avec l'ail et le cumin.","Ajoutez les pois chiches égouttés et laissez rissoler 4 minutes en remuant.","Arrosez d'un trait de citron, parsemez de persil frais et servez avec la semoule égrainée."],"ingredients":[{"name":"Courgette","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Pois chiches cuits","qtyPerPerson":100,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Semoule de couscous","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"penne-petits-pois-ricotta-citron","title":"Penne printanières aux petits pois, ricotta et citron","seasons":["printemps"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":18,"summary":"Des pâtes fraîches et légères nappées de ricotta citronnée et garnies de petits pois tout verts.","steps":["Faites cuire les pâtes dans l'eau bouillante salée et ajoutez les petits pois dans la casserole 3 minutes avant la fin.","Égouttez en gardant un peu d'eau de cuisson.","Mélangez la ricotta avec le zeste et le jus du citron, du sel, du poivre et un filet d'huile d'olive.","Enrobez les pâtes et les petits pois de cette crème et servez avec un peu de parmesan râpé."],"ingredients":[{"name":"Petits pois","qtyPerPerson":80,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Ricotta","qtyPerPerson":60,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":15,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"shakshuka-express-tomates-oeufs","title":"Shakshuka express aux tomates et œufs pochés","seasons":["printemps","ete","automne"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Une poêlée conviviale de tomates parfumées au cumin et paprika dans laquelle cuisent des œufs moelleux.","steps":["Faites revenir l'oignon, le poivron rouge en dés et l'ail 5 minutes dans l'huile d'olive.","Ajoutez les tomates concassées, le cumin et le paprika doux, puis laissez réduire 6 minutes.","Creusez des petits puits dans la sauce, cassez-y les œufs, couvrez et cuisez 5 minutes jusqu'à ce que le blanc prenne.","Parsemez de persil frais et servez directement dans la poêle avec du pain de campagne."],"ingredients":[{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Poivron rouge","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Œuf","qtyPerPerson":2,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Pain de campagne","qtyPerPerson":1.5,"unit":"tranche","aisle":"Boulangerie"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Paprika doux","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"taboule-herbes-concombre-feta","title":"Taboulé frais aux herbes, concombre et tomates","seasons":["ete"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":15,"summary":"Un taboulé d'été ultra-frais, riche en légumes croquants, persil et citron, complété d'un peu de feta.","steps":["Versez la semoule de couscous dans un saladier avec le jus de citron, l'huile d'olive et un peu d'eau froide.","Coupez les tomates, le concombre et l'oignon rouge en tout petits dés et ajoutez-les à la semoule.","Incorporez le persil frais finement ciselé, salez, poivrez et mélangez bien pour égrainer la semoule.","Émiettez la feta sur le dessus juste avant de servir."],"ingredients":[{"name":"Tomate","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Concombre","qtyPerPerson":0.35,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon rouge","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Feta","qtyPerPerson":40,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Semoule de couscous","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":4,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"penne-tomates-cerises-basilic","title":"Pâtes minute aux tomates cerises confites et basilic","seasons":["ete"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":15,"summary":"Des pâtes gorgées de soleil avec des tomates cerises éclatées à la poêle, ail doux et basilic frais.","steps":["Faites cuire les pâtes al dente dans une grande casserole d'eau bouillante salée.","Pendant ce temps, faites éclater les tomates cerises coupées en deux dans l'huile d'olive avec l'ail émincé pendant 6 minutes.","Égouttez les pâtes et jetez-les directement dans la poêle avec une cuillère d'eau de cuisson.","Hors du feu, ajoutez le basilic frais déchiré et le parmesan râpé."],"ingredients":[{"name":"Tomates cerises","qtyPerPerson":150,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Parmesan râpé","qtyPerPerson":20,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":90,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Basilic frais","qtyPerPerson":4,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"gaspacho-tomate-concombre-croutons","title":"Gaspacho maison tomate-concombre et tartines grillées","seasons":["ete"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":15,"summary":"Une soupe froide ultra-désaltérante aux tomates mûres et concombre, servie avec des tartines frottées à l'ail.","steps":["Coupez les tomates, le concombre et le poivron rouge en gros morceaux.","Mixez tous les légumes avec l'ail, l'huile d'olive, le vinaigre balsamique, du sel et du poivre jusqu'à texture veloutée.","Faites griller les tranches de pain de campagne et frottez-les légèrement à l'ail ou arrosez d'huile d'olive.","Servez le gaspacho bien frais avec des petits dés de concombre et le pain grillé."],"ingredients":[{"name":"Tomate","qtyPerPerson":2.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Concombre","qtyPerPerson":0.35,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Poivron rouge","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Pain de campagne","qtyPerPerson":2,"unit":"tranche","aisle":"Boulangerie"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Vinaigre balsamique","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"quesadillas-haricots-rouges-poivron","title":"Quesadillas croustillantes aux haricots rouges et poivron","seasons":["ete","automne"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":18,"summary":"Des tortillas dorées à la poêle, généreusement garnies de haricots rouges épicés, poivron et fromage fondant.","steps":["Faites revenir le poivron rouge en dés et l'oignon 5 minutes dans l'huile d'olive avec le cumin et le paprika.","Ajoutez les haricots rouges égouttés et écrasez-les légèrement à la fourchette pendant 2 minutes.","Garnissez la moitié de chaque tortilla de ce mélange et de gruyère râpé, puis pliez-les en demi-lune.","Faites dorer à sec 3 minutes de chaque côté à la poêle et servez avec la salade verte."],"ingredients":[{"name":"Poivron rouge","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":35,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gruyère râpé","qtyPerPerson":40,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Haricots rouges","qtyPerPerson":100,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Tortilla de blé","qtyPerPerson":1.5,"unit":"pièce","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Paprika doux","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"tartiflette-savoyarde-reblochon","title":"Tartiflette savoyarde au reblochon et lardons","seasons":["automne","hiver"],"tags":[],"prepMinutes":45,"summary":"Le grand classique des soirées d'hiver : pommes de terre fondantes, oignons caramélisés, lardons fumés et reblochon gratiné.","steps":["Faites cuire les pommes de terre coupées en rondelles 12 minutes dans l'eau bouillante salée, puis égouttez.","Faites revenir les oignons émincés et les lardons fumés à la poêle, puis déglacez avec le vin blanc sec.","Dans un plat à gratin, alternez pommes de terre, mélange oignons-lardons et crème fraîche, puis posez le reblochon coupé en deux croûte vers le haut.","Enfournez 25 minutes à 200 °C jusqu'à ce que le dessus soit bien doré et bouillonnant, puis servez avec le mesclun."],"ingredients":[{"name":"Pomme de terre","qtyPerPerson":250,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":40,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Lardons fumés","qtyPerPerson":50,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Reblochon","qtyPerPerson":100,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":30,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Vin blanc sec","qtyPerPerson":25,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"blanquette-poulet-carottes-champignons","title":"Blanquette de poulet aux carottes et champignons","seasons":["automne","hiver"],"tags":[],"prepMinutes":35,"summary":"Une blanquette légère et onctueuse en sauce crème-citron avec de tendres morceaux de poulet, carottes et champignons.","steps":["Faites revenir le poulet en morceaux dans le beurre avec l'oignon émincé, les carottes en rondelles et les champignons.","Saupoudrez de farine, mélangez 1 minute, puis versez le bouillon de légumes et le vin blanc.","Laissez mijoter à couvert 20 minutes à feu doux pendant que vous faites cuire le riz basmati.","Incorporez la crème fraîche et quelques gouttes de citron hors du feu et servez avec le riz."],"ingredients":[{"name":"Carotte","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Champignons de Paris","qtyPerPerson":80,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Blanc de poulet","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Beurre","qtyPerPerson":15,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Riz basmati","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Farine de blé","qtyPerPerson":10,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":150,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Vin blanc sec","qtyPerPerson":25,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"gratin-butternut-chevre-noix","title":"Gratin de courge butternut au chèvre et noix","seasons":["automne","hiver"],"tags":["vegetarien"],"prepMinutes":40,"summary":"Des tranches de butternut fondantes gratinées à la crème, chèvre affiné et éclats de noix croquantes.","steps":["Préchauffez le four à 190 °C. Épluchez et coupez la courge butternut en fines tranches.","Disposez-les dans un plat beurré en intercalant l'ail haché, la crème fraîche, le thym, du sel et du poivre.","Répartissez les rondelles de fromage de chèvre et les cerneaux de noix concassés sur le dessus.","Enfournez 30 minutes jusqu'à ce que la courge soit bien tendre et le fromage doré."],"ingredients":[{"name":"Courge butternut","qtyPerPerson":250,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Fromage de chèvre (bûche)","qtyPerPerson":50,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Noix","qtyPerPerson":20,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"parmentier-boeuf-potimarron","title":"Hachis parmentier de bœuf et purée de potimarron","seasons":["automne","hiver"],"tags":["petit_budget"],"prepMinutes":40,"summary":"Une variante automnale et colorée du parmentier traditionnel, avec une purée douce pommes de terre-potimarron.","steps":["Faites cuire les dés de potimarron et de pommes de terre 15 minutes dans l'eau bouillante salée, puis écrasez avec le beurre et une pincée de muscade.","Pendant ce temps, faites revenir l'oignon, l'ail et la viande hachée de bœuf à la poêle avec le thym.","Déposez la viande au fond d'un plat, couvrez avec la purée orangée et parsemez de gruyère râpé.","Passez 15 minutes au four à 200 °C pour gratiner."],"ingredients":[{"name":"Potimarron","qtyPerPerson":150,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Pomme de terre","qtyPerPerson":120,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Viande hachée de bœuf","qtyPerPerson":125,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Gruyère râpé","qtyPerPerson":25,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Muscade","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"risotto-champignons-parmesan","title":"Risotto crémeux aux champignons et parmesan","seasons":["automne","hiver"],"tags":["vegetarien"],"prepMinutes":30,"summary":"Un risotto fondant cuit doucement au bouillon et vin blanc, garni de champignons poêlés et parmesan.","steps":["Faites dorer les champignons émincés dans une poêle avec l'huile d'olive et le persil, puis réservez.","Dans une sauteuse, faites nacrer le riz à risotto avec l'échalote hachée dans le beurre et déglacez au vin blanc.","Ajoutez le bouillon de légumes chaud louche après louche pendant 18 minutes en remuant souvent.","Incorporez les champignons, le parmesan râpé et un peu de beurre hors du feu avant de servir."],"ingredients":[{"name":"Champignons de Paris","qtyPerPerson":120,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Échalote","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":15,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":30,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Riz à risotto (Arborio)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":250,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Vin blanc sec","qtyPerPerson":30,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"soupe-oignon-gratinee-gruyere","title":"Soupe à l'oignon gratinée au gruyère","seasons":["automne","hiver"],"tags":["vegetarien","petit_budget"],"prepMinutes":40,"summary":"L'authentique soupe de bistrot parisien aux oignons longuement confits et croûtons dorés sous le gril.","steps":["Émincez finement les oignons jaunes et faites-les compoter 15 minutes à feu doux dans le beurre jusqu'à belle coloration ambrée.","Saupoudrez de farine, mélangez, puis mouillez avec le vin blanc et le bouillon de légumes chaud.","Laissez frémir 15 minutes avec le thym, salez et poivrez généreusement.","Versez dans des bols allant au four, posez les tranches de pain grillé et le gruyère râpé, puis gratinez 5 minutes sous le gril."],"ingredients":[{"name":"Oignon jaune","qtyPerPerson":2,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":15,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Gruyère râpé","qtyPerPerson":40,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Farine de blé","qtyPerPerson":8,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":250,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Vin blanc sec","qtyPerPerson":25,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Pain de campagne","qtyPerPerson":1.5,"unit":"tranche","aisle":"Boulangerie"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"saucisses-toulouse-lentilles-carottes","title":"Saucisses de Toulouse aux lentilles vertes et carottes","seasons":["automne","hiver"],"tags":["petit_budget"],"prepMinutes":35,"summary":"Un plat familial et généreux de lentilles mijotées aux carottes et thym, avec de bonnes saucisses grillées.","steps":["Faites dorer les saucisses de Toulouse 6 minutes dans une cocotte, puis réservez-les.","Dans la même cocotte, faites revenir l'oignon émincé et les carottes en rondelles pendant 4 minutes.","Ajoutez les lentilles vertes rincées, le thym et le bouillon de légumes à hauteur, puis laissez mijoter 22 minutes.","Remettez les saucisses 5 minutes en fin de cuisson et servez avec une pointe de moutarde."],"ingredients":[{"name":"Carotte","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Saucisse de Toulouse","qtyPerPerson":1.5,"unit":"pièce","aisle":"Boucherie & Poissonnerie"},{"name":"Lentilles vertes","qtyPerPerson":80,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":220,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Moutarde de Dijon","qtyPerPerson":1,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"pave-saumon-fondue-poireaux","title":"Pavé de saumon sur fondue de poireaux à la crème","seasons":["automne","hiver"],"tags":["rapide"],"prepMinutes":20,"summary":"Un duo raffiné et prêt en 20 minutes : saumon snacké à la peau croustillante sur des poireaux fondants.","steps":["Émincez finement les poireaux et faites-les fondre 10 minutes à couvert dans le beurre.","Ajoutez la crème fraîche et un trait de citron aux poireaux, salez et poivrez.","Faites cuire les pavés de saumon à la poêle dans un filet d'huile d'olive 4 minutes côté peau puis 3 minutes côté chair.","Servez le saumon posé sur la fondue de poireaux, parsemé de ciboulette ciselée."],"ingredients":[{"name":"Poireau","qtyPerPerson":1.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Filet de saumon","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":40,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Ciboulette fraîche","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"cabillaud-puree-maison-persil","title":"Dos de cabillaud rôti et purée maison au beurre","seasons":["automne","hiver","printemps"],"tags":[],"prepMinutes":30,"summary":"Un poisson blanc nacré rôti au four avec du citron et du thym, accompagné d'une vraie purée de pommes de terre.","steps":["Faites cuire les pommes de terre coupées en cubes 18 minutes dans l'eau bouillante salée.","Pendant ce temps, disposez le cabillaud dans un plat huilé avec une rondelle de citron et du thym, puis enfournez 12 minutes à 200 °C.","Écrasez les pommes de terre avec le beurre et le lait chaud jusqu'à obtenir une purée bien lisse.","Servez le cabillaud arrosé de son jus et parsemé de persil frais à côté de la purée."],"ingredients":[{"name":"Pomme de terre","qtyPerPerson":250,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Filet de cabillaud","qtyPerPerson":150,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Beurre","qtyPerPerson":15,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Lait","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"pates-cremeuses-lardons-oeuf","title":"Pâtes crémeuses aux lardons fumés et œuf","seasons":["automne","hiver"],"tags":["rapide","petit_budget"],"prepMinutes":18,"summary":"Des pâtes réconfortantes prêtes en moins de 20 minutes avec lardons dorés, oignon fondant, crème et parmesan.","steps":["Faites cuire les pâtes al dente dans un grand volume d'eau salée.","Faites dorer les lardons fumés et l'oignon émincé 6 minutes dans une grande poêle sans matière grasse.","Versez les pâtes égouttées dans la poêle avec la crème fraîche et mélangez hors du feu avec les jaunes d'œufs et le parmesan.","Poivrez généreusement et servez immédiatement."],"ingredients":[{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Lardons fumés","qtyPerPerson":50,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Œuf","qtyPerPerson":1,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":40,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":25,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":90,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"quiche-poireaux-lardons","title":"Quiche fondante aux poireaux et lardons","seasons":["automne","hiver"],"tags":["petit_budget"],"prepMinutes":40,"summary":"Une quiche généreuse et dorée garnie d'une fondue de poireaux, lardons fumés et gruyère, servie avec une salade.","steps":["Préchauffez le four à 190 °C et foncez un moule à tarte avec la pâte brisée.","Faites fondre les poireaux émincés avec les lardons fumés pendant 10 minutes à la poêle.","Battez les œufs avec la crème fraîche, le lait, la muscade, du sel et du poivre.","Répartissez les poireaux et lardons sur la pâte, versez l'appareil, parsemez de gruyère râpé et enfournez 25 minutes, puis servez avec la salade verte."],"ingredients":[{"name":"Poireau","qtyPerPerson":0.75,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":35,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Lardons fumés","qtyPerPerson":45,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Œuf","qtyPerPerson":1,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Lait","qtyPerPerson":25,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Gruyère râpé","qtyPerPerson":25,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâte brisée","qtyPerPerson":0.25,"unit":"pièce","aisle":"Épicerie & Féculents"},{"name":"Muscade","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poulet-curry-lait-coco-riz","title":"Émincé de poulet au curry doux, lait de coco et riz","seasons":["automne","hiver","printemps"],"tags":["rapide"],"prepMinutes":20,"summary":"Un plat parfumé et velouté prêt en 20 minutes : aiguillettes de poulet dorées au curry doux et lait de coco.","steps":["Faites cuire le riz basmati dans l'eau bouillante salée pendant 10 minutes.","Faites revenir l'oignon émincé et les dés de blanc de poulet dans l'huile d'olive 6 minutes avec le curry doux.","Versez le lait de coco et laissez réduire 5 minutes à feu moyen pour napper le poulet.","Servez bien chaud sur le riz basmati."],"ingredients":[{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Blanc de poulet","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Riz basmati","qtyPerPerson":80,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Lait de coco","qtyPerPerson":80,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Curry doux","qtyPerPerson":1,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"gratin-chou-fleur-bechamel","title":"Gratin de chou-fleur doré à la béchamel et muscade","seasons":["automne","hiver"],"tags":["vegetarien","petit_budget"],"prepMinutes":40,"summary":"Des bouquets de chou-fleur fondants sous une béchamel maison parfumée à la muscade et gratinée au gruyère.","steps":["Détaillez le chou-fleur en bouquets et faites-le cuire 10 minutes dans l'eau bouillante salée.","Préparez une béchamel : faites fondre le beurre, ajoutez la farine 1 minute, puis versez le lait progressivement en fouettant 5 minutes.","Assaisonnez la sauce de muscade, sel et poivre, puis nappez-en le chou-fleur dans un plat à gratin.","Parsemez de gruyère râpé et enfournez 20 minutes à 200 °C jusqu'à belle coloration."],"ingredients":[{"name":"Chou-fleur","qtyPerPerson":250,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":15,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Lait","qtyPerPerson":125,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Gruyère râpé","qtyPerPerson":35,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Farine de blé","qtyPerPerson":12,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Muscade","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"saumon-brocoli-riz-sauce-soja","title":"Saumon laqué au miel-soja, brocolis et riz basmati","seasons":["automne","hiver","printemps"],"tags":["rapide"],"prepMinutes":20,"summary":"Un bol sain et savoureux prêt en 20 minutes avec du saumon caramélisé au miel et sauce soja et des brocolis croquants.","steps":["Faites cuire le riz basmati 10 minutes, et plongez les fleurettes de brocoli 5 minutes dans l'eau bouillante salée.","Mélangez la sauce soja et le miel dans un bol.","Faites cuire les pavés de saumon à la poêle dans un peu d'huile d'olive 3 minutes par face, puis versez le glaçage miel-soja 1 minute.","Dressez le riz, les brocolis et le saumon laqué arrosé de sauce."],"ingredients":[{"name":"Brocoli","qtyPerPerson":130,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Filet de saumon","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Riz basmati","qtyPerPerson":80,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sauce soja","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Miel","qtyPerPerson":1,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poulet-roti-pommes-de-terre-thym","title":"Cuisses de poulet rôties aux pommes de terre et thym","seasons":["automne","hiver"],"tags":["petit_budget"],"prepMinutes":45,"summary":"Un dîner du dimanche simple et parfumé : cuisses de poulet croustillantes rôties au four avec pommes de terre et ail.","steps":["Préchauffez le four à 200 °C. Coupez les pommes de terre en quartiers et mélangez-les avec l'huile d'olive, les gousses d'ail en chemise et le thym.","Disposez les cuisses de poulet sur les pommes de terre dans un grand plat allant au four, salez et poivrez.","Enfournez 35 à 40 minutes en retournant les pommes de terre à mi-cuisson pour qu'elles dorent dans le jus du poulet.","Servez bien chaud avec le mesclun assaisonné."],"ingredients":[{"name":"Pomme de terre","qtyPerPerson":240,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":35,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Cuisse de poulet","qtyPerPerson":1,"unit":"pièce","aisle":"Boucherie & Poissonnerie"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Thym","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"risotto-asperges-vertes-parmesan","title":"Risotto printanier aux asperges vertes et parmesan","seasons":["printemps"],"tags":["vegetarien"],"prepMinutes":30,"summary":"Un risotto délicat et fondant aux pointes d'asperges vertes croquantes, citron et parmesan affiné.","steps":["Coupez les tiges d'asperges vertes en tronçons en réservant les pointes.","Faites nacrer le riz à risotto avec l'échalote dans le beurre, déglacez au vin blanc puis ajoutez le bouillon chaud petit à petit.","À mi-cuisson (au bout de 8 minutes), incorporez les tronçons d'asperges, puis ajoutez les pointes pour les 4 dernières minutes.","Terminez hors du feu avec le parmesan râpé et un zeste de citron."],"ingredients":[{"name":"Asperges vertes","qtyPerPerson":150,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Échalote","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":15,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":30,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Riz à risotto (Arborio)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":250,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Vin blanc sec","qtyPerPerson":30,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"saumon-asperges-citron-beurre","title":"Pavé de saumon poêlé aux asperges vertes et citron","seasons":["printemps"],"tags":["rapide"],"prepMinutes":20,"summary":"Une assiette printanière élégante et rapide : saumon rosé, asperges vertes snackées et beurre citronné.","steps":["Faites cuire les asperges vertes 6 minutes à la poêle dans le beurre et l'huile d'olive jusqu'à ce qu'elles soient tendres et dorées.","Poussez les asperges sur le côté et faites cuire les pavés de saumon 4 minutes par face.","Déglacez la poêle avec le jus de citron et arrosez-en le poisson et les asperges.","Servez aussitôt avec des tranches de pain de campagne grillé et de la ciboulette."],"ingredients":[{"name":"Asperges vertes","qtyPerPerson":150,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Filet de saumon","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pain de campagne","qtyPerPerson":1.5,"unit":"tranche","aisle":"Boulangerie"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Ciboulette fraîche","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"tarte-fine-courgettes-chevre-thym","title":"Tarte fine aux courgettes, fromage de chèvre et thym","seasons":["printemps","ete"],"tags":["vegetarien"],"prepMinutes":35,"summary":"Une tarte croustillante badigeonnée de moutarde douce, garnie de rubans de courgette et de bûche de chèvre.","steps":["Préchauffez le four à 200 °C. Étalez la pâte brisée sur une plaque et badigeonnez le fond de moutarde de Dijon.","Coupez les courgettes en très fines rondelles et disposez-les en rosace sur la pâte.","Ajoutez des rondelles de fromage de chèvre, un filet d'huile d'olive, le thym, du sel et du poivre.","Enfournez 25 minutes jusqu'à ce que la pâte soit dorée et servez avec la salade verte."],"ingredients":[{"name":"Courgette","qtyPerPerson":0.75,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":40,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Fromage de chèvre (bûche)","qtyPerPerson":50,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâte brisée","qtyPerPerson":0.25,"unit":"pièce","aisle":"Épicerie & Féculents"},{"name":"Moutarde de Dijon","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poulet-citron-olives-semoule","title":"Poulet mijoté au citron, olives noires et semoule","seasons":["printemps","ete"],"tags":[],"prepMinutes":35,"summary":"Des morceaux de poulet mijotés dans une sauce méditerranéenne parfumée au citron, ail, olives et thym.","steps":["Faites dorer les morceaux de blanc de poulet 5 minutes dans une sauteuse avec l'huile d'olive et l'oignon émincé.","Ajoutez l'ail, le jus de citron, les olives noires, le thym et le bouillon de légumes, puis laissez mijoter 20 minutes à couvert.","Faites gonfler la semoule de couscous dans un volume d'eau bouillante salée pendant 5 minutes.","Servez le poulet nappé de sa sauce citronnée avec la semoule égrainée."],"ingredients":[{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Blanc de poulet","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Semoule de couscous","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Olives noires","qtyPerPerson":25,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":100,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"salade-nicoise-thon-oeuf","title":"Salade niçoise express au thon et œuf mollet","seasons":["ete"],"tags":["rapide","petit_budget"],"prepMinutes":15,"summary":"Une grande assiette complète d'été avec tomates mûres, concombre, poivron, œuf mollet, thon et olives noires.","steps":["Faites cuire les œufs 6 à 8 minutes dans l'eau bouillante puis passez-les sous l'eau froide.","Coupez les tomates, le concombre, le poivron rouge et l'oignon rouge en dés ou fines tranches et disposez sur le mesclun.","Ajoutez le thon émietté, les olives noires et les œufs coupés en quartiers.","Assaisonnez d'huile d'olive, vinaigre balsamique, sel et poivre et servez avec du pain."],"ingredients":[{"name":"Tomate","qtyPerPerson":1.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Concombre","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Poivron rouge","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon rouge","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":45,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Thon au naturel","qtyPerPerson":0.5,"unit":"boîte","aisle":"Boucherie & Poissonnerie"},{"name":"Œuf","qtyPerPerson":1,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Olives noires","qtyPerPerson":20,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Pain de campagne","qtyPerPerson":1,"unit":"tranche","aisle":"Boulangerie"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Vinaigre balsamique","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"tian-provencal-courgettes-aubergines","title":"Tian provençal aux courgettes, aubergines et tomates","seasons":["ete"],"tags":["vegetarien","petit_budget"],"prepMinutes":45,"summary":"Un beau gratin de légumes du soleil tranchés finement et confits au four avec ail, huile d'olive et herbes de Provence.","steps":["Préchauffez le four à 190 °C. Coupez les courgettes, aubergines et tomates en fines rondelles régulières.","Faites revenir l'oignon et l'ail émincés au fond d'un plat à gratin huilé.","Rangez les rondelles de légumes verticalement en les alternant bien serrées, arrosez d'huile d'olive et parsemez d'herbes de Provence.","Enfournez 35 minutes et servez avec du riz basmati ou du pain de campagne."],"ingredients":[{"name":"Courgette","qtyPerPerson":0.75,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Aubergine","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Tomate","qtyPerPerson":1.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Riz basmati","qtyPerPerson":60,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Herbes de Provence","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"aubergines-farcies-boeuf-tomates","title":"Aubergines farcies au bœuf, tomates et parmesan","seasons":["ete","automne"],"tags":[],"prepMinutes":45,"summary":"Des demi-aubergines fondantes garnies d'une farce savoureuse au bœuf, tomates concassées et herbes de Provence.","steps":["Préchauffez le four à 200 °C. Coupez les aubergines en deux, quadrillez la chair et enfournez 15 minutes avec un filet d'huile d'olive.","Récupérez la chair tendre à la cuillère et faites-la revenir avec l'oignon, l'ail, la viande hachée de bœuf et les tomates concassées.","Assaisonnez d'herbes de Provence, sel et poivre, puis garnissez les coques d'aubergine avec cette farce.","Saupoudrez de parmesan râpé et enfournez encore 15 minutes."],"ingredients":[{"name":"Aubergine","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Viande hachée de bœuf","qtyPerPerson":120,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Parmesan râpé","qtyPerPerson":20,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Herbes de Provence","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"cabillaud-poelee-courgettes-tomates","title":"Cabillaud sur poêlée express de courgettes et tomates","seasons":["printemps","ete"],"tags":["rapide"],"prepMinutes":20,"summary":"Un poisson blanc léger cuit sur un lit méditerranéen de courgettes, tomates cerises et basilic frais.","steps":["Coupez les courgettes en demi-rondelles et faites-les sauter 6 minutes dans l'huile d'olive avec l'ail et les tomates cerises.","Déposez les filets de cabillaud sur les légumes, assaisonnez d'herbes de Provence, sel et poivre.","Couvrez la poêle et laissez cuire 8 minutes à feu doux jusqu'à ce que le poisson s'effeuille.","Parsemez de basilic frais et servez avec un quartier de citron."],"ingredients":[{"name":"Courgette","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Tomates cerises","qtyPerPerson":100,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Filet de cabillaud","qtyPerPerson":150,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Herbes de Provence","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Basilic frais","qtyPerPerson":3,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"quiche-lorraine-salade","title":"Quiche lorraine traditionnelle et salade croquante","seasons":["printemps","automne","hiver"],"tags":["petit_budget"],"prepMinutes":40,"summary":"La véritable quiche lorraine dorée et moelleuse aux lardons fumés, crème et muscade, servie avec une salade verte.","steps":["Préchauffez le four à 190 °C. Étalez la pâte brisée dans un moule à tarte et piquez le fond.","Faites revenir les lardons fumés 4 minutes à sec dans une poêle, puis répartissez-les sur la pâte.","Fouettez les œufs avec la crème fraîche, le lait, la muscade, du sel et du poivre, puis versez sur les lardons.","Enfournez 30 minutes jusqu'à ce que la quiche soit gonflée et dorée, et servez avec le mesclun assaisonné d'huile d'olive et de vinaigre balsamique."],"ingredients":[{"name":"Salade verte (mesclun)","qtyPerPerson":45,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Lardons fumés","qtyPerPerson":50,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Œuf","qtyPerPerson":1,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Lait","qtyPerPerson":30,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Pâte brisée","qtyPerPerson":0.25,"unit":"pièce","aisle":"Épicerie & Féculents"},{"name":"Muscade","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Vinaigre balsamique","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poke-bowl-saumon-avocat-riz","title":"Bol frais au saumon snacké, avocat et concombre","seasons":["printemps","ete"],"tags":["rapide"],"prepMinutes":20,"summary":"Un bol coloré et équilibré avec du riz tiède, des dés de saumon doré, avocat fondant et concombre croquant.","steps":["Faites cuire le riz basmati 10 minutes puis laissez-le tiédir.","Coupez le filet de saumon en cubes et faites-les saisir 4 minutes à la poêle avec la sauce soja.","Coupez l'avocat et le concombre en dés ou lamelles et arrosez d'un trait de citron.","Assemblez le riz, le saumon, l'avocat, le concombre et la ciboulette dans des bols."],"ingredients":[{"name":"Avocat","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Concombre","qtyPerPerson":0.35,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Filet de saumon","qtyPerPerson":130,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Riz basmati","qtyPerPerson":80,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Sauce soja","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Ciboulette fraîche","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poulet-paprika-poivron-semoule","title":"Émincé de poulet au paprika, poivrons et semoule","seasons":["ete"],"tags":["rapide","petit_budget"],"prepMinutes":20,"summary":"Une poêlée estivale colorée de poulet doré au paprika doux et poivron rouge, servie sur de la semoule.","steps":["Faites gonfler la semoule de couscous 5 minutes dans son volume d'eau bouillante salée.","Coupez le blanc de poulet en lanières et le poivron rouge en fines lamelles.","Faites sauter le poulet, le poivron et l'oignon 10 minutes à feu vif dans l'huile d'olive avec le paprika doux.","Servez sur la semoule égrainée avec un peu de persil frais."],"ingredients":[{"name":"Poivron rouge","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Blanc de poulet","qtyPerPerson":130,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Semoule de couscous","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Paprika doux","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"gratin-gnocchis-tomates-mozzarella","title":"Gratin de gnocchis aux tomates cerises et mozzarella","seasons":["ete"],"tags":["vegetarien"],"prepMinutes":30,"summary":"Un gratin généreux et fondant à la mozzarella filante, tomates cerises rôties et basilic parfumé.","steps":["Préchauffez le four à 200 °C. Faites revenir l'ail et les tomates cerises 5 minutes à la poêle avec l'huile d'olive.","Ajoutez les gnocchis crus et les tomates concassées, mélangez bien et versez dans un plat à gratin.","Répartissez la mozzarella coupée en tranches sur le dessus.","Enfournez 15 minutes jusqu'à ce que la mozzarella gratine, puis parsemez de basilic frais."],"ingredients":[{"name":"Tomates cerises","qtyPerPerson":100,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Mozzarella","qtyPerPerson":60,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Gnocchis","qtyPerPerson":150,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Basilic frais","qtyPerPerson":3,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"omelette-paysanne-pommes-de-terre-lardons","title":"Omelette paysanne aux pommes de terre et lardons","seasons":["automne","hiver","printemps"],"tags":["rapide","petit_budget"],"prepMinutes":20,"summary":"Une omelette rustique et généreuse garnie de dés de pommes de terre rissolés et de lardons fumés.","steps":["Coupez les pommes de terre en tout petits dés et faites-les rissoler 10 minutes à couvert dans le beurre avec l'oignon émincé.","Ajoutez les lardons fumés et faites dorer encore 4 minutes.","Versez les œufs battus, salés et poivrés, et laissez cuire 4 minutes à feu doux.","Parsemez de persil frais et servez avec une salade verte."],"ingredients":[{"name":"Pomme de terre","qtyPerPerson":150,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":35,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Lardons fumés","qtyPerPerson":45,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Œuf","qtyPerPerson":2,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"curry-pois-chiches-aubergine-coco","title":"Curry fondant d'aubergines et pois chiches au lait de coco","seasons":["ete","automne"],"tags":["vegetarien","petit_budget"],"prepMinutes":30,"summary":"Un curry végétal parfumé où l'aubergine fond dans une sauce onctueuse au lait de coco, tomates et épices douces.","steps":["Coupez l'aubergine en cubes et faites-les revenir 8 minutes dans l'huile d'olive avec l'oignon émincé et l'ail.","Ajoutez le curry doux, le cumin, les tomates concassées et le lait de coco, puis laissez mijoter 15 minutes.","Incorporez les pois chiches égouttés 5 minutes avant la fin pendant que le riz basmati cuit.","Servez le curry bien chaud sur le riz avec un peu de persil."],"ingredients":[{"name":"Aubergine","qtyPerPerson":0.75,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Pois chiches cuits","qtyPerPerson":90,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Lait de coco","qtyPerPerson":75,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Riz basmati","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Curry doux","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"pates-bolognaise-maison-carottes","title":"Pâtes bolognaise maison aux carottes et herbes","seasons":["automne","hiver","printemps","ete"],"tags":["petit_budget"],"prepMinutes":30,"summary":"Une sauce bolognaise familiale mijotée doucement avec bœuf haché, carotte râpée, tomates et herbes de Provence.","steps":["Faites revenir l'oignon émincé, l'ail et la carotte râpée 5 minutes dans l'huile d'olive.","Ajoutez la viande hachée de bœuf et faites-la dorer en l'émiettant, puis versez les tomates concassées et les herbes de Provence.","Laissez mijoter à feu doux 15 minutes pendant que les pâtes cuisent al dente.","Servez les pâtes nappées de bolognaise avec du parmesan râpé."],"ingredients":[{"name":"Carotte","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Viande hachée de bœuf","qtyPerPerson":110,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Parmesan râpé","qtyPerPerson":20,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Herbes de Provence","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"gratin-dauphinois-simple-salade","title":"Gratin dauphinois fondant et salade verte","seasons":["automne","hiver"],"tags":["vegetarien","petit_budget"],"prepMinutes":50,"summary":"De fines rondelles de pommes de terre cuites lentement au four dans la crème, le lait, l'ail et la muscade.","steps":["Préchauffez le four à 180 °C et frottez un plat à gratin avec l'ail et le beurre.","Épluchez et coupez les pommes de terre en fines rondelles sans les rincer pour garder l'amidon.","Faites chauffer le lait, la crème fraîche, l'ail haché et la muscade 5 minutes avec les pommes de terre dans une casserole.","Versez dans le plat et enfournez 40 minutes jusqu'à ce que le dessus soit doré; servez avec le mesclun."],"ingredients":[{"name":"Pomme de terre","qtyPerPerson":250,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":40,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Crème fraîche","qtyPerPerson":60,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Lait","qtyPerPerson":60,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Muscade","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"salade-tiede-chevre-noix-miel","title":"Salade bistrotière au chèvre chaud, miel et noix","seasons":["automne","hiver","printemps"],"tags":["vegetarien","rapide"],"prepMinutes":15,"summary":"Un classique de brasserie française : toasts de chèvre gratinés au miel sur un lit de mesclun aux noix.","steps":["Préchauffez le gril du four. Disposez les rondelles de fromage de chèvre sur les tranches de pain de campagne.","Arrosez d'un filet de miel et de thym, puis passez 5 minutes sous le gril jusqu'à légère coloration.","Assaisonnez le mesclun d'huile d'olive, vinaigre balsamique, sel et poivre.","Déposez les toasts chauds sur la salade et parsemez de cerneaux de noix."],"ingredients":[{"name":"Salade verte (mesclun)","qtyPerPerson":70,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Fromage de chèvre (bûche)","qtyPerPerson":70,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Noix","qtyPerPerson":20,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Pain de campagne","qtyPerPerson":2,"unit":"tranche","aisle":"Boulangerie"},{"name":"Miel","qtyPerPerson":1,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Vinaigre balsamique","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"pates-saumon-creme-citron","title":"Pâtes crémeuses au saumon frais et citron","seasons":["automne","hiver","printemps"],"tags":["rapide"],"prepMinutes":18,"summary":"Un plat gourmand prêt en moins de 20 minutes : dés de saumon tendre dans une sauce à la crème citronnée.","steps":["Faites cuire les pâtes al dente dans l'eau bouillante salée.","Faites revenir l'échalote ciselée dans le beurre 3 minutes, puis ajoutez les dés de saumon 3 minutes à feu moyen.","Versez la crème fraîche et le jus de citron, laissez frémir 2 minutes.","Mélangez les pâtes égouttées à la sauce et parsemez de ciboulette fraîche."],"ingredients":[{"name":"Échalote","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Filet de saumon","qtyPerPerson":110,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Crème fraîche","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Ciboulette fraîche","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poelee-brocolis-poulet-ail","title":"Wok rapide de poulet, brocolis et poivron à l'ail","seasons":["printemps","automne","hiver"],"tags":["rapide"],"prepMinutes":20,"summary":"Un sauté dynamique de blanc de poulet et légumes verts croquants laqués à la sauce soja et à l'ail.","steps":["Faites cuire le riz basmati 10 minutes dans l'eau bouillante salée.","Coupez le blanc de poulet en dés et faites-le dorer 5 minutes à feu vif dans l'huile d'olive.","Ajoutez les fleurettes de brocoli, le poivron en lamelles et l'ail haché, puis faites sauter 6 minutes avec un filet d'eau.","Déglacez avec la sauce soja et servez aussitôt sur le riz."],"ingredients":[{"name":"Brocoli","qtyPerPerson":120,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Poivron rouge","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Blanc de poulet","qtyPerPerson":130,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Riz basmati","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sauce soja","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"chili-sin-carne-haricots-rouges","title":"Chili végétarien aux haricots rouges et poivron","seasons":["automne","hiver"],"tags":["vegetarien","petit_budget"],"prepMinutes":30,"summary":"Un mijoté chaud et généreux aux haricots rouges, poivrons et tomates épicées, servi avec du riz basmati.","steps":["Faites revenir l'oignon, l'ail et le poivron rouge en dés 5 minutes dans l'huile d'olive.","Ajoutez le cumin, le paprika doux, les tomates concassées et les haricots rouges égouttés.","Laissez mijoter 18 minutes à feu doux pendant la cuisson du riz basmati.","Servez bien chaud avec le riz et un peu de persil frais."],"ingredients":[{"name":"Poivron rouge","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Haricots rouges","qtyPerPerson":110,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Riz basmati","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Paprika doux","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"boulettes-boeuf-tomates-semoule","title":"Boulettes de bœuf mijotées à la tomate et cumin","seasons":["printemps","ete","automne"],"tags":["petit_budget"],"prepMinutes":25,"summary":"De tendres boulettes de bœuf parfumées au persil et cumin, mijotées dans une sauce tomate maison.","steps":["Mélangez la viande hachée de bœuf avec le persil ciselé, la moitié du cumin, du sel et du poivre, puis façonnez de petites boulettes.","Faites-les dorer 5 minutes dans l'huile d'olive avec l'oignon émincé et l'ail.","Versez les tomates concassées et le reste du cumin, puis laissez mijoter 12 minutes à feu doux.","Servez sur de la semoule de couscous gonflée à l'eau bouillante."],"ingredients":[{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Viande hachée de bœuf","qtyPerPerson":125,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Semoule de couscous","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"salade-printaniere-asperges-oeuf-radis","title":"Salade printanière aux asperges, radis et œuf mollet","seasons":["printemps"],"tags":["vegetarien","rapide"],"prepMinutes":18,"summary":"Une grande assiette de printemps croquante et fraîche avec asperges snackées, radis roses et vinaigrette moutardée.","steps":["Faites cuire les œufs 6 minutes dans l'eau bouillante puis rafraîchissez-les.","Faites sauter les asperges vertes coupées en tronçons 6 minutes dans l'huile d'olive et le beurre.","Disposez le mesclun, les radis en rondelles, les asperges tièdes et les copeaux de parmesan.","Ajoutez l'œuf mollet, nappez de vinaigrette à la moutarde et servez avec le pain grillé."],"ingredients":[{"name":"Asperges vertes","qtyPerPerson":120,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Radis roses","qtyPerPerson":50,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":50,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Œuf","qtyPerPerson":1.5,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":20,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pain de campagne","qtyPerPerson":1.5,"unit":"tranche","aisle":"Boulangerie"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Moutarde de Dijon","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"brandade-cabillaud-pommes-de-terre","title":"Parmentier de cabillaud gratiné à l'ail et persil","seasons":["automne","hiver"],"tags":[],"prepMinutes":35,"summary":"Un effiloché de cabillaud parfumé à l'huile d'olive et persil sous une purée dorée au four.","steps":["Faites cuire les pommes de terre 15 minutes à l'eau bouillante, puis écrasez-les avec le lait chaud et l'huile d'olive.","Pochez les filets de cabillaud 5 minutes dans l'eau frémissante, égouttez et effilochez avec l'ail et le persil.","Mélangez délicatement le poisson à la purée, déposez dans un plat et saupoudrez de gruyère râpé.","Passez 12 minutes au four à 200 °C pour gratiner et servez avec une salade verte."],"ingredients":[{"name":"Pomme de terre","qtyPerPerson":220,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":35,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Filet de cabillaud","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Lait","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Gruyère râpé","qtyPerPerson":20,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"soupe-lentilles-carottes-poireaux","title":"Potage paysan aux lentilles vertes, carottes et poireaux","seasons":["automne","hiver"],"tags":["vegetarien","petit_budget"],"prepMinutes":35,"summary":"Une soupe complète et nourrissante d'hiver avec lentilles vertes, petits légumes et pain grillé.","steps":["Émincez le poireau et l'oignon, coupez les carottes et les pommes de terre en petits dés.","Faites revenir les légumes 4 minutes dans l'huile d'olive avec le thym.","Ajoutez les lentilles vertes rincées et le bouillon de légumes, puis laissez mijoter 25 minutes à couvert.","Servez bien chaud dans des bols avec du pain de campagne grillé."],"ingredients":[{"name":"Poireau","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Carotte","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Pomme de terre","qtyPerPerson":80,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Lentilles vertes","qtyPerPerson":65,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":250,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Pain de campagne","qtyPerPerson":1.5,"unit":"tranche","aisle":"Boulangerie"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"pates-poulet-moutarde-champignons","title":"Pâtes au poulet, champignons et sauce moutarde à l'estragon","seasons":["automne","hiver","printemps"],"tags":["rapide"],"prepMinutes":20,"summary":"Un classique réconfortant de la cuisine française prêt en 20 minutes avec poulet doré et sauce crème-moutarde.","steps":["Faites cuire les pâtes al dente dans une grande casserole d'eau salée.","Faites dorer le blanc de poulet en dés et les champignons émincés 8 minutes dans le beurre avec l'échalote.","Ajoutez la crème fraîche et la moutarde de Dijon, puis laissez épaissir 2 minutes à feu doux.","Mélangez les pâtes à la sauce et parsemez de persil frais."],"ingredients":[{"name":"Champignons de Paris","qtyPerPerson":100,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Échalote","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Blanc de poulet","qtyPerPerson":120,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Crème fraîche","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Moutarde de Dijon","qtyPerPerson":1,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"tarte-tomates-moutarde-mozzarella","title":"Tarte fine d'été à la tomate, moutarde et mozzarella","seasons":["ete"],"tags":["vegetarien","petit_budget"],"prepMinutes":35,"summary":"Une tarte estivale simple et ensoleillée à la moutarde de Dijon, tomates mûres, mozzarella et basilic frais.","steps":["Préchauffez le four à 200 °C. Étalez la pâte brisée et badigeonnez le fond de moutarde de Dijon.","Disposez de belles rondelles de tomates bien mûres en rosace et parsemez d'herbes de Provence.","Ajoutez la mozzarella en dés et un filet d'huile d'olive.","Enfournez 25 minutes jusqu'à ce que la pâte soit bien croustillante, parsemez de basilic frais à la sortie et servez avec la salade verte."],"ingredients":[{"name":"Tomate","qtyPerPerson":2,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":35,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Mozzarella","qtyPerPerson":50,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâte brisée","qtyPerPerson":0.25,"unit":"pièce","aisle":"Épicerie & Féculents"},{"name":"Moutarde de Dijon","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Herbes de Provence","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Basilic frais","qtyPerPerson":3,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"salade-avocat-feta-pois-chiches","title":"Grande salade complète avocat, pois chiches et feta","seasons":["printemps","ete"],"tags":["vegetarien","rapide"],"prepMinutes":15,"summary":"Une salade fraîche et rassasiante prête en un quart d'heure avec pois chiches croquants, avocat, concombre et feta.","steps":["Rincez et égouttez les pois chiches cuits, puis assaisonnez-les d'une pointe de cumin et d'huile d'olive.","Coupez l'avocat, le concombre, les tomates cerises et l'oignon rouge en dés.","Mélangez le tout avec le mesclun et arrosez de jus de citron.","Émiettez la feta par-dessus et servez avec du pain grillé."],"ingredients":[{"name":"Avocat","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Concombre","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Tomates cerises","qtyPerPerson":80,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon rouge","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":45,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Feta","qtyPerPerson":45,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pois chiches cuits","qtyPerPerson":90,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Pain de campagne","qtyPerPerson":1,"unit":"tranche","aisle":"Boulangerie"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.25,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"pates-thon-tomates-olives","title":"Pâtes express au thon, sauce tomate et olives noires","seasons":["printemps","ete","automne","hiver"],"tags":["rapide","petit_budget"],"prepMinutes":15,"summary":"Un placard malin et savoureux prêt en 15 minutes : sauce tomate à l'ail, thon émietté et olives noires.","steps":["Faites cuire les pâtes al dente dans l'eau bouillante salée.","Faites revenir l'ail haché 2 minutes dans l'huile d'olive, ajoutez les tomates concassées et les herbes de Provence.","Laissez réduire 5 minutes, puis incorporez le thon égoutté et les olives noires.","Mélangez avec les pâtes et parsemez de persil frais."],"ingredients":[{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Thon au naturel","qtyPerPerson":0.5,"unit":"boîte","aisle":"Boucherie & Poissonnerie"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":90,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Olives noires","qtyPerPerson":20,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Herbes de Provence","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"veloute-butternut-parmesan-croutons","title":"Velouté de courge butternut au parmesan et croûtons","seasons":["automne","hiver"],"tags":["vegetarien","petit_budget"],"prepMinutes":30,"summary":"Une soupe douce et dorée à la courge butternut, enrichie de crème et parmesan, servie avec des croûtons au beurre.","steps":["Épluchez et coupez la courge butternut et les pommes de terre en cubes.","Faites revenir l'oignon émincé dans le beurre, ajoutez les dés de légumes et couvrez de bouillon de légumes.","Laissez cuire 20 minutes puis mixez avec la crème fraîche et la moitié du parmesan.","Servez bien chaud avec des dés de pain dorés au beurre et le reste de parmesan."],"ingredients":[{"name":"Courge butternut","qtyPerPerson":220,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Pomme de terre","qtyPerPerson":60,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":30,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":20,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Bouillon de légumes","qtyPerPerson":180,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Pain de campagne","qtyPerPerson":1,"unit":"tranche","aisle":"Boulangerie"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"gratin-pates-brocoli-chevre","title":"Gratin de pâtes au brocoli, chèvre et moutarde","seasons":["automne","hiver","printemps"],"tags":["vegetarien","petit_budget"],"prepMinutes":30,"summary":"Un plat complet qui réconcilie tout le monde avec le brocoli : pâtes gratinées à la crème moutardée et chèvre.","steps":["Préchauffez le four à 200 °C. Faites cuire les pâtes 8 minutes avec les fleurettes de brocoli ajoutées à mi-cuisson.","Mélangez la crème fraîche, la moutarde de Dijon, du sel et du poivre.","Versez pâtes et brocolis égouttés dans un plat à gratin, nappez de crème et émiettez le fromage de chèvre.","Enfournez 15 minutes jusqu'à ce que le gratin soit doré."],"ingredients":[{"name":"Brocoli","qtyPerPerson":125,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Crème fraîche","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Fromage de chèvre (bûche)","qtyPerPerson":45,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Moutarde de Dijon","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poulet-basquaise-express","title":"Poulet basquaise express aux poivrons et tomates","seasons":["ete","automne"],"tags":[],"prepMinutes":30,"summary":"Des morceaux de poulet mijotés dans une sauce généreuse aux poivrons rouges, oignons et tomates, servis avec du riz.","steps":["Faites dorer les dés de blanc de poulet 5 minutes dans l'huile d'olive, puis réservez.","Faites revenir l'oignon, l'ail et le poivron rouge en lanières 6 minutes dans la même sauteuse.","Ajoutez les tomates concassées, le thym et le poulet, puis laissez mijoter 12 minutes pendant que le riz cuit.","Servez bien chaud avec le riz basmati."],"ingredients":[{"name":"Poivron rouge","qtyPerPerson":0.75,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Blanc de poulet","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Riz basmati","qtyPerPerson":75,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"gnocchis-sauce-tomate-mozzarella-poele","title":"Poêlée express de gnocchis à la tomate et mozzarella","seasons":["printemps","ete","automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":15,"summary":"Un dîner réconfortant à la poêle en 15 minutes : gnocchis moelleux, sauce tomate express et mozzarella fondante.","steps":["Faites dorer les gnocchis 6 minutes dans l'huile d'olive avec l'ail haché.","Versez les tomates concassées et les herbes de Provence, puis laissez mijoter 4 minutes.","Parsemez de dés de mozzarella, couvrez 2 minutes pour faire fondre le fromage.","Servez chaud directement dans l'assiette avec un tour de poivre."],"ingredients":[{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Mozzarella","qtyPerPerson":50,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Gnocchis","qtyPerPerson":150,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Herbes de Provence","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"flan-courgettes-feta-menthe-herbes","title":"Clafoutis salé aux courgettes, feta et herbes","seasons":["printemps","ete"],"tags":["vegetarien","petit_budget"],"prepMinutes":35,"summary":"Un flan léger et doré aux dés de courgette tendres et feta, idéal tiède avec une salade verte.","steps":["Préchauffez le four à 190 °C. Coupez les courgettes en petits dés et faites-les revenir 5 minutes dans l'huile d'olive.","Fouettez les œufs avec la farine, le lait, la crème fraîche, les herbes de Provence, du sel et du poivre.","Ajoutez les courgettes et la feta émiettée dans un plat huilé, puis versez l'appareil par-dessus.","Enfournez 25 minutes jusqu'à belle coloration et servez avec le mesclun."],"ingredients":[{"name":"Courgette","qtyPerPerson":0.75,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":40,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Œuf","qtyPerPerson":1.5,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Lait","qtyPerPerson":60,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":25,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Feta","qtyPerPerson":45,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Farine de blé","qtyPerPerson":15,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Herbes de Provence","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"steak-hache-oignons-caramelises-frites-four","title":"Bifteck haché bistro, oignons confits et pommes rôties","seasons":["automne","hiver","printemps"],"tags":["petit_budget"],"prepMinutes":30,"summary":"Un vrai repas de bistrot maison avec quartiers de pommes de terre rôtis au four et oignons caramélisés.","steps":["Préchauffez le four à 210 °C. Coupez les pommes de terre en quartiers, mélangez avec l'huile et le paprika, puis enfournez 25 minutes.","Faites confire les oignons émincés 12 minutes à feu doux dans le beurre avec une goutte de vinaigre balsamique.","Façonnez des steaks avec la viande hachée et saisissez-les 3 minutes par face à la poêle.","Servez les steaks coiffés d'oignons confits avec les pommes rôties et une salade."],"ingredients":[{"name":"Pomme de terre","qtyPerPerson":220,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":35,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Viande hachée de bœuf","qtyPerPerson":130,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Vinaigre balsamique","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Paprika doux","qtyPerPerson":0.25,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"galette-courgettes-carottes-oeuf","title":"Galettes dorées de carottes et courgettes au cumin","seasons":["printemps","ete","automne"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Des paillassons croustillants de légumes râpés et œuf, parfaits avec une salade verte citronnée.","steps":["Râpez les carottes et les courgettes, puis pressez-les entre vos mains pour enlever l'eau.","Mélangez-les dans un saladier avec l'œuf, la farine, le cumin, du sel et du poivre.","Déposez des petits tas dans une poêle chaude huilée, aplatissez et cuisez 4 minutes par face.","Servez bien chaud avec le mesclun assaisonné au citron."],"ingredients":[{"name":"Carotte","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Courgette","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":45,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Œuf","qtyPerPerson":1,"unit":"pièce","aisle":"Crèmerie & Œufs"},{"name":"Farine de blé","qtyPerPerson":15,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"salade-tiede-lentilles-saumon","title":"Saumon rôti sur salade tiède de lentilles à la moutarde","seasons":["automne","hiver","printemps"],"tags":[],"prepMinutes":30,"summary":"Un plat élégant et équilibré mariant un pavé de saumon fondant à des lentilles vertes tièdes vinaigrette.","steps":["Faites cuire les lentilles vertes 22 minutes dans le bouillon de légumes avec la carotte en petits dés et l'oignon.","Égouttez les lentilles et assaisonnez-les encore tièdes avec la moutarde, le vinaigre balsamique et l'huile d'olive.","Faites cuire les pavés de saumon à la poêle 3 à 4 minutes de chaque côté.","Servez le saumon sur le lit de lentilles tièdes parsemé de ciboulette."],"ingredients":[{"name":"Carotte","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Oignon jaune","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Filet de saumon","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Lentilles vertes","qtyPerPerson":70,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":200,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Moutarde de Dijon","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Vinaigre balsamique","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Ciboulette fraîche","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"pates-aubergines-tomates-ricotta","title":"Pâtes alla Norma aux aubergines fondantes et ricotta","seasons":["ete","automne"],"tags":["vegetarien"],"prepMinutes":25,"summary":"Des aubergines dorées mijotées dans une sauce tomate au basilic, servies sur des pâtes avec de la ricotta fraîche.","steps":["Coupez les aubergines en dés et faites-les dorer 10 minutes dans une grande poêle avec l'huile d'olive et l'ail.","Ajoutez les tomates concassées et laissez mijoter 10 minutes pendant la cuisson des pâtes.","Mélangez les pâtes égouttées à la sauce aux aubergines et au basilic frais déchiré.","Servez avec une belle cuillerée de ricotta fraîche sur chaque assiette."],"ingredients":[{"name":"Aubergine","qtyPerPerson":0.75,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Gousse d'ail","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Ricotta","qtyPerPerson":45,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Tomates concassées","qtyPerPerson":0.25,"unit":"boîte","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Basilic frais","qtyPerPerson":3,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"cabillaud-gratin-chou-fleur-express","title":"Dos de cabillaud gratiné sur chou-fleur à la crème","seasons":["automne","hiver"],"tags":[],"prepMinutes":35,"summary":"Un gratin doux et léger mariant des fleurettes de chou-fleur fondantes et du cabillaud nappé de crème au gruyère.","steps":["Préchauffez le four à 200 °C. Faites cuire les bouquets de chou-fleur 10 minutes dans l'eau bouillante salée.","Disposez le chou-fleur au fond d'un plat, posez les filets de cabillaud par-dessus et assaisonnez.","Nappez de crème fraîche mélangée à la moutarde de Dijon et parsemez de gruyère râpé.","Enfournez 18 minutes jusqu'à ce que le dessus soit doré."],"ingredients":[{"name":"Chou-fleur","qtyPerPerson":200,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Filet de cabillaud","qtyPerPerson":140,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Crème fraîche","qtyPerPerson":50,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Gruyère râpé","qtyPerPerson":30,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Moutarde de Dijon","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poelee-asperges-petits-pois-parmesan","title":"Poêlée verte d'asperges, petits pois et pâtes au parmesan","seasons":["printemps"],"tags":["vegetarien","rapide"],"prepMinutes":18,"summary":"Des pâtes printanières toutes vertes aux pointes d'asperges, petits pois sucrés, beurre et parmesan.","steps":["Faites cuire les pâtes dans l'eau bouillante salée en ajoutant les petits pois 3 minutes avant la fin.","Pendant ce temps, faites sauter les tronçons d'asperges vertes 6 minutes dans le beurre et l'huile d'olive.","Réunissez pâtes, petits pois et asperges dans la poêle avec un filet de jus de citron.","Ajoutez le parmesan râpé hors du feu et servez aussitôt."],"ingredients":[{"name":"Asperges vertes","qtyPerPerson":100,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Petits pois","qtyPerPerson":60,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Parmesan râpé","qtyPerPerson":25,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pâtes (penne/spaghetti)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"wraps-poulet-avocat-crudites","title":"Wraps frais au poulet grillé, avocat et crudités","seasons":["printemps","ete"],"tags":["rapide"],"prepMinutes":15,"summary":"Des tortillas garnies de lanières de poulet dorées au paprika, avocat, tomate et mesclun croquant.","steps":["Faites sauter les lanières de blanc de poulet 6 minutes à la poêle dans l'huile d'olive avec le paprika doux.","Coupez l'avocat, la tomate et le concombre en fines tranches et arrosez d'un trait de citron.","Garnissez les tortillas de mesclun, crudités, poulet tiède et d'une touche de moutarde.","Roulez bien serré, coupez en deux en biais et dégustez aussitôt."],"ingredients":[{"name":"Avocat","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Tomate","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Concombre","qtyPerPerson":0.2,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":30,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Citron","qtyPerPerson":0.25,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Blanc de poulet","qtyPerPerson":120,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Tortilla de blé","qtyPerPerson":1.5,"unit":"pièce","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":0.5,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Paprika doux","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Moutarde de Dijon","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"veloute-champignons-creme-croutons","title":"Velouté forestier aux champignons et tartine grillée","seasons":["automne","hiver"],"tags":["vegetarien","rapide","petit_budget"],"prepMinutes":20,"summary":"Un velouté profond et parfumé aux champignons de Paris, échalote et crème fraîche, servi avec du pain grillé.","steps":["Faites revenir l'échalote et les champignons émincés 6 minutes dans le beurre avec le thym.","Versez le bouillon de légumes et laissez frémir 8 minutes.","Mixez finement avec la crème fraîche jusqu'à texture veloutée, salez et poivrez.","Servez bien chaud parsemé de persil avec des tranches de pain de campagne grillé."],"ingredients":[{"name":"Champignons de Paris","qtyPerPerson":200,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Échalote","qtyPerPerson":0.5,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Crème fraîche","qtyPerPerson":40,"unit":"ml","aisle":"Crèmerie & Œufs"},{"name":"Bouillon de légumes","qtyPerPerson":200,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Pain de campagne","qtyPerPerson":1.5,"unit":"tranche","aisle":"Boulangerie"},{"name":"Thym","qtyPerPerson":1,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Persil frais","qtyPerPerson":2,"unit":"brin","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"poelee-butternut-pois-chiches-miel","title":"Courge butternut rôtie au miel, pois chiches et feta","seasons":["automne","hiver"],"tags":["vegetarien"],"prepMinutes":35,"summary":"Un contraste irrésistible entre la butternut caramélisée au cumin et miel, les pois chiches grillés et la feta salée.","steps":["Préchauffez le four à 200 °C. Coupez la courge butternut en dés et mélangez-les sur une plaque avec l'huile d'olive, le miel et le cumin.","Enfournez 20 minutes, puis ajoutez les pois chiches égouttés sur la plaque pour encore 10 minutes de cuisson.","Disposez sur un lit de mesclun ou d'épinards frais.","Émiettez la feta par-dessus et servez tiède."],"ingredients":[{"name":"Courge butternut","qtyPerPerson":240,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Salade verte (mesclun)","qtyPerPerson":40,"unit":"g","aisle":"Fruits & Légumes"},{"name":"Feta","qtyPerPerson":45,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Pois chiches cuits","qtyPerPerson":90,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Huile d'olive","qtyPerPerson":1,"unit":"c. à s.","aisle":"Herbes, Épices & Condiments"},{"name":"Miel","qtyPerPerson":1,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Cumin moulu","qtyPerPerson":0.5,"unit":"c. à c.","aisle":"Herbes, Épices & Condiments"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]},{"id":"riz-cremeux-poireaux-lardons","title":"Risotto de poireaux et lardons fumés","seasons":["automne","hiver"],"tags":["petit_budget"],"prepMinutes":30,"summary":"Une recette réconfortante et accessible de risotto fondant aux poireaux étuvés, lardons fumés et gruyère.","steps":["Faites revenir les poireaux finement émincés avec les lardons fumés 6 minutes dans une sauteuse.","Ajoutez le riz à risotto, nacrez 2 minutes puis mouillez au vin blanc sec.","Incorporez le bouillon de légumes chaud louche après louche pendant 18 minutes en remuant.","Terminez avec le gruyère râpé et une noix de beurre avant de servir."],"ingredients":[{"name":"Poireau","qtyPerPerson":1,"unit":"pièce","aisle":"Fruits & Légumes"},{"name":"Lardons fumés","qtyPerPerson":45,"unit":"g","aisle":"Boucherie & Poissonnerie"},{"name":"Beurre","qtyPerPerson":10,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Gruyère râpé","qtyPerPerson":25,"unit":"g","aisle":"Crèmerie & Œufs"},{"name":"Riz à risotto (Arborio)","qtyPerPerson":85,"unit":"g","aisle":"Épicerie & Féculents"},{"name":"Bouillon de légumes","qtyPerPerson":250,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Vin blanc sec","qtyPerPerson":25,"unit":"ml","aisle":"Épicerie & Féculents"},{"name":"Sel et poivre","qtyPerPerson":1,"unit":"pincée","aisle":"Herbes, Épices & Condiments"}]}];
+
+      const DAYS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+
+      const CANONICAL_AISLES = [
+        'Fruits & Légumes',
+        'Boucherie & Poissonnerie',
+        'Crèmerie & Œufs',
+        'Épicerie & Féculents',
+        'Boulangerie',
+        'Herbes, Épices & Condiments'
+      ];
+
+      const SEASON_LABELS = {
+        printemps: 'Printemps',
+        ete: 'Été',
+        automne: 'Automne',
+        hiver: 'Hiver'
+      };
+
+      const TAG_LABELS = {
+        vegetarien: 'Végétarien',
+        rapide: 'Rapide ≤ 20 min',
+        petit_budget: 'Petit budget'
+      };
+
+      const STORAGE_KEY = 'ma_semaine_de_repas_v1';
+
+      function getSeasonFromDate(date) {
+        const month = date.getMonth() + 1; // 1..12
+        const day = date.getDate();
+        const md = month * 100 + day;
+        if (md >= 320 && md <= 620) return 'printemps';
+        if (md >= 621 && md <= 921) return 'ete';
+        if (md >= 922 && md <= 1220) return 'automne';
+        return 'hiver';
+      }
+
+      function safeReadStorage() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeWriteStorage(payload) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore storage errors under restricted file:// or private mode
+        }
+      }
+
+      const detectedSeason = getSeasonFromDate(new Date());
+      const saved = safeReadStorage();
+
+      const state = {
+        people: (saved && Number.isInteger(saved.people) && saved.people >= 1 && saved.people <= 10) ? saved.people : 2,
+        season: detectedSeason,
+        tags: (saved && Array.isArray(saved.tags))
+          ? saved.tags.filter(t => Object.prototype.hasOwnProperty.call(TAG_LABELS, t))
+          : [],
+        week: [], // Array of { recipe, isFallback } of length up to 7
+        expandedIds: new Set(),
+        checkedItems: new Set(saved && Array.isArray(saved.checkedItems) ? saved.checkedItems : []),
+        includeMenuInPrint: saved && typeof saved.includeMenuInPrint === 'boolean' ? saved.includeMenuInPrint : true
+      };
+
+      function persistState() {
+        safeWriteStorage({
+          people: state.people,
+          tags: state.tags,
+          checkedItems: Array.from(state.checkedItems),
+          includeMenuInPrint: state.includeMenuInPrint
+        });
+      }
+
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function recipeMatchesTags(recipe, tags) {
+        for (let i = 0; i < tags.length; i++) {
+          if (!recipe.tags || recipe.tags.indexOf(tags[i]) === -1) return false;
+        }
+        return true;
+      }
+
+      function countTagMatches(recipe, tags) {
+        let count = 0;
+        for (let i = 0; i < tags.length; i++) {
+          if (recipe.tags && recipe.tags.indexOf(tags[i]) !== -1) count++;
+        }
+        return count;
+      }
+
+      function getCandidatePools(season, tags) {
+        const seasonal = RECIPES.filter(r => Array.isArray(r.seasons) && r.seasons.indexOf(season) !== -1);
+        const strict = seasonal.filter(r => recipeMatchesTags(r, tags));
+        const usedIds = new Set(strict.map(r => r.id));
+
+        // Closest seasonal matches ranked by how many active tags they satisfy
+        const seasonalFallback = seasonal
+          .filter(r => !usedIds.has(r.id))
+          .map(r => ({ recipe: r, score: countTagMatches(r, tags) }))
+          .sort((a, b) => b.score - a.score);
+
+        // Ultimate fallback if a catalog ever had < 7 recipes in one season
+        const globalFallback = RECIPES
+          .filter(r => !usedIds.has(r.id) && (!Array.isArray(r.seasons) || r.seasons.indexOf(season) === -1))
+          .map(r => ({ recipe: r, score: countTagMatches(r, tags) }))
+          .sort((a, b) => b.score - a.score);
+
+        return { strict, seasonalFallback, globalFallback };
+      }
+
+      function generateWeek(preservePreviousIds) {
+        const pools = getCandidatePools(state.season, state.tags);
+        const strictShuffled = shuffleArray(pools.strict);
+        const picked = [];
+        const pickedIds = new Set();
+
+        for (let i = 0; i < strictShuffled.length && picked.length < 7; i++) {
+          picked.push({ recipe: strictShuffled[i], isFallback: false });
+          pickedIds.add(strictShuffled[i].id);
+        }
+
+        if (picked.length < 7) {
+          // Group seasonalFallback by score descending and shuffle within each score tier
+          const byScore = new Map();
+          pools.seasonalFallback.forEach(entry => {
+            if (!byScore.has(entry.score)) byScore.set(entry.score, []);
+            byScore.get(entry.score).push(entry.recipe);
+          });
+          const scores = Array.from(byScore.keys()).sort((a, b) => b - a);
+          for (let s = 0; s < scores.length && picked.length < 7; s++) {
+            const tier = shuffleArray(byScore.get(scores[s]));
+            for (let i = 0; i < tier.length && picked.length < 7; i++) {
+              if (!pickedIds.has(tier[i].id)) {
+                picked.push({ recipe: tier[i], isFallback: true });
+                pickedIds.add(tier[i].id);
+              }
+            }
+          }
+        }
+
+        if (picked.length < 7) {
+          const rest = shuffleArray(pools.globalFallback.map(e => e.recipe));
+          for (let i = 0; i < rest.length && picked.length < 7; i++) {
+            if (!pickedIds.has(rest[i].id)) {
+              picked.push({ recipe: rest[i], isFallback: true });
+              pickedIds.add(rest[i].id);
+            }
+          }
+        }
+
+        state.week = picked;
+        if (!preservePreviousIds) {
+          state.expandedIds.clear();
+        }
+      }
+
+      function swapDayRecipe(dayIndex) {
+        const currentEntry = state.week[dayIndex];
+        if (!currentEntry) return;
+
+        const currentWeekIds = new Set(state.week.map(item => item.recipe.id));
+        const pools = getCandidatePools(state.season, state.tags);
+
+        // 1. Prefer strict matches not currently in the week
+        let candidates = pools.strict
+          .filter(r => !currentWeekIds.has(r.id))
+          .map(r => ({ recipe: r, isFallback: false }));
+
+        // 2. Else fallback seasonal matches not currently in the week
+        if (candidates.length === 0) {
+          candidates = pools.seasonalFallback
+            .filter(e => !currentWeekIds.has(e.recipe.id))
+            .map(e => ({ recipe: e.recipe, isFallback: true }));
+        }
+
+        // 3. Else any strict/seasonal match different from current day's recipe
+        if (candidates.length === 0) {
+          candidates = pools.strict
+            .filter(r => r.id !== currentEntry.recipe.id)
+            .map(r => ({ recipe: r, isFallback: false }));
+        }
+
+        if (candidates.length === 0) return;
+
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        const wasExpanded = state.expandedIds.has(currentEntry.recipe.id);
+        if (wasExpanded) {
+          state.expandedIds.delete(currentEntry.recipe.id);
+          state.expandedIds.add(chosen.recipe.id);
+        }
+        state.week[dayIndex] = chosen;
+        renderAll();
+      }
+
+      // Quantity formatting in French
+      function formatNumberFr(num) {
+        const rounded = Math.round(num * 100) / 100;
+        if (Math.abs(rounded - Math.round(rounded)) < 0.01) {
+          return String(Math.round(rounded));
+        }
+        const oneDec = Math.round(rounded * 10) / 10;
+        const str = Math.abs(rounded - oneDec) < 0.01 ? oneDec.toFixed(1) : rounded.toFixed(2);
+        return str.replace(/\.?0+$/, '').replace('.', ',');
+      }
+
+      function formatFractionOrDecimal(qty) {
+        const rounded = Math.round(qty * 100) / 100;
+        const whole = Math.floor(rounded + 1e-6);
+        const frac = rounded - whole;
+
+        const fractionMap = [
+          { val: 0.25, sym: '¼' },
+          { val: 0.33, sym: '⅓' },
+          { val: 0.5, sym: '½' },
+          { val: 0.67, sym: '⅔' },
+          { val: 0.75, sym: '¾' }
+        ];
+
+        for (let i = 0; i < fractionMap.length; i++) {
+          if (Math.abs(frac - fractionMap[i].val) <= 0.03) {
+            return whole > 0 ? whole + ' ' + fractionMap[i].sym : fractionMap[i].sym;
+          }
+        }
+        if (Math.abs(frac) <= 0.02) return String(whole);
+        if (Math.abs(1 - frac) <= 0.02) return String(whole + 1);
+        return formatNumberFr(rounded);
+      }
+
+      function pluralizeUnit(unit, qty) {
+        if (qty <= 1.01) return unit;
+        const pluralizable = {
+          'pièce': 'pièces',
+          'tranche': 'tranches',
+          'brin': 'brins',
+          'boîte': 'boîtes',
+          'pincée': 'pincées'
+        };
+        return pluralizable[unit] || unit;
+      }
+
+      function formatQuantity(qty, unit) {
+        const cleanQty = Math.round(qty * 1000) / 1000;
+        if (unit === 'g') {
+          if (cleanQty >= 1000) {
+            return formatNumberFr(cleanQty / 1000) + ' kg';
+          }
+          return formatNumberFr(Math.round(cleanQty * 10) / 10) + ' g';
+        }
+        if (unit === 'ml') {
+          if (cleanQty >= 1000) {
+            return formatNumberFr(cleanQty / 1000) + ' L';
+          }
+          return formatNumberFr(Math.round(cleanQty * 10) / 10) + ' ml';
+        }
+        const formatted = formatFractionOrDecimal(cleanQty);
+        const displayUnit = pluralizeUnit(unit, cleanQty);
+        return formatted + ' ' + displayUnit;
+      }
+
+      function makeItemKey(aisle, name, unit) {
+        return aisle + '||' + name.trim().toLowerCase() + '||' + unit.trim().toLowerCase();
+      }
+
+      function aggregateGroceries() {
+        const map = new Map();
+        state.week.forEach(entry => {
+          const ingredients = entry.recipe.ingredients || [];
+          ingredients.forEach(ing => {
+            const aisle = CANONICAL_AISLES.indexOf(ing.aisle) !== -1
+              ? ing.aisle
+              : 'Épicerie & Féculents';
+            const key = makeItemKey(aisle, ing.name, ing.unit);
+            const scaled = Number(ing.qtyPerPerson) * state.people;
+            if (!map.has(key)) {
+              map.set(key, {
+                key,
+                aisle,
+                name: ing.name.trim(),
+                unit: ing.unit.trim(),
+                totalQty: scaled
+              });
+            } else {
+              map.get(key).totalQty += scaled;
+            }
+          });
+        });
+
+        const grouped = new Map();
+        CANONICAL_AISLES.forEach(aisle => grouped.set(aisle, []));
+        map.forEach(item => {
+          grouped.get(item.aisle).push(item);
+        });
+        grouped.forEach(items => {
+          items.sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
+        });
+        return grouped;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Render Functions
+      function renderControls() {
+        document.getElementById('people-display').textContent =
+          state.people + (state.people > 1 ? ' personnes' : ' personne');
+        document.getElementById('people-dec').disabled = state.people <= 1;
+        document.getElementById('people-inc').disabled = state.people >= 10;
+
+        document.querySelectorAll('.season-btn').forEach(btn => {
+          const isActive = btn.dataset.season === state.season;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+          const active = state.tags.indexOf(chip.dataset.tag) !== -1;
+          chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.getElementById('include-menu-print').checked = state.includeMenuInPrint;
+      }
+
+      function renderWeek() {
+        const weekList = document.getElementById('week-list');
+        const pools = getCandidatePools(state.season, state.tags);
+        const fallbackCount = state.week.filter(item => item.isFallback).length;
+
+        const subtitleEl = document.getElementById('menu-subtitle');
+        const activeFilterNames = state.tags.map(t => TAG_LABELS[t]);
+        const filterSummary = activeFilterNames.length > 0
+          ? ' · ' + activeFilterNames.join(' · ')
+          : '';
+        subtitleEl.textContent =
+          'Saison : ' + SEASON_LABELS[state.season] +
+          (state.season === detectedSeason ? ' (actuelle)' : '') +
+          filterSummary +
+          ' · ' + pools.strict.length + ' recettes correspondantes';
+
+        const notice = document.getElementById('fallback-notice');
+        const noticeText = document.getElementById('fallback-notice-text');
+        if (fallbackCount > 0) {
+          notice.hidden = false;
+          noticeText.textContent =
+            'Seulement ' + pools.strict.length + ' recette(s) correspondent à tous vos critères cette saison. ' +
+            fallbackCount + ' dîner(s) ont été complétés avec les meilleures suggestions de saison.';
+        } else {
+          notice.hidden = true;
+        }
+
+        if (state.week.length === 0) {
+          weekList.innerHTML = '<div class="day-card"><p class="dish-summary">Aucune recette disponible.</p></div>';
+          return;
+        }
+
+        let allExpanded = true;
+        const html = state.week.map((entry, idx) => {
+          const r = entry.recipe;
+          const isExpanded = state.expandedIds.has(r.id);
+          if (!isExpanded) allExpanded = false;
+
+          const tagsHtml = (r.tags || []).map(tag => {
+            const label = TAG_LABELS[tag] || tag;
+            return '<span class="tag-pill">' + escapeHtml(label) + '</span>';
+          }).join('') + (entry.isFallback ? '<span class="tag-pill is-fallback">Suggestion proche</span>' : '');
+
+          const ingHtml = (r.ingredients || []).map(ing => {
+            const qtyText = formatQuantity(Number(ing.qtyPerPerson) * state.people, ing.unit);
+            return '<li><span>' + escapeHtml(ing.name) + '</span><span class="ing-qty">' + escapeHtml(qtyText) + '</span></li>';
+          }).join('');
+
+          const stepsHtml = (r.steps || []).map(step => {
+            return '<li>' + escapeHtml(step) + '</li>';
+          }).join('');
+
+          const personWord = state.people > 1 ? 'personnes' : 'personne';
+          const drawerId = 'recipe-drawer-' + idx;
+
+          return (
+            '<article class="day-card">' +
+              '<div class="day-card-head">' +
+                '<div class="day-label-wrap">' +
+                  '<span class="day-name">' + DAYS[idx] + '</span>' +
+                  '<span class="prep-badge" title="Temps de préparation">' +
+                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+                    escapeHtml(r.prepMinutes) + ' min' +
+                  '</span>' +
+                '</div>' +
+                '<div class="tag-list">' + tagsHtml + '</div>' +
+              '</div>' +
+              '<h3 class="dish-title">' + escapeHtml(r.title) + '</h3>' +
+              '<p class="dish-summary">' + escapeHtml(r.summary) + '</p>' +
+              '<div class="day-card-actions">' +
+                '<button type="button" class="btn-recipe-toggle" data-action="toggle-recipe" data-recipe-id="' + escapeHtml(r.id) + '" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" aria-controls="' + drawerId + '">' +
+                  '<span>' + (isExpanded ? 'Masquer la recette' : 'Voir la recette') + '</span>' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
+                '</button>' +
+                '<button type="button" class="btn-swap" data-action="swap-day" data-day-index="' + idx + '">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>' +
+                  'Changer ce plat' +
+                '</button>' +
+              '</div>' +
+              '<div class="recipe-drawer" id="' + drawerId + '"' + (isExpanded ? '' : ' hidden') + '>' +
+                '<div class="recipe-grid">' +
+                  '<div>' +
+                    '<h4 class="recipe-subhead">Ingrédients (' + state.people + ' ' + personWord + ')</h4>' +
+                    '<ul class="recipe-ingredients">' + ingHtml + '</ul>' +
+                  '</div>' +
+                  '<div>' +
+                    '<h4 class="recipe-subhead">Préparation</h4>' +
+                    '<ol class="recipe-steps">' + stepsHtml + '</ol>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        weekList.innerHTML = html;
+
+        const toggleAllBtn = document.getElementById('toggle-all-recipes-btn');
+        toggleAllBtn.textContent = allExpanded ? 'Tout replier' : 'Tout déplier';
+      }
+
+      function renderShoppingList() {
+        const grouped = aggregateGroceries();
+        const container = document.getElementById('aisles-container');
+        const personWord = state.people > 1 ? 'personnes' : 'personne';
+        document.getElementById('shopping-people-note').textContent = 'Pour ' + state.people + ' ' + personWord;
+
+        let totalItems = 0;
+        let checkedCount = 0;
+        const activeKeys = new Set();
+
+        const sectionsHtml = [];
+        grouped.forEach((items, aisle) => {
+          if (items.length === 0) return;
+
+          const itemsHtml = items.map(item => {
+            totalItems++;
+            activeKeys.add(item.key);
+            const isChecked = state.checkedItems.has(item.key);
+            if (isChecked) checkedCount++;
+            const qtyDisplay = formatQuantity(item.totalQty, item.unit);
+
+            return (
+              '<li class="grocery-item' + (isChecked ? ' is-checked' : '') + '">' +
+                '<label class="grocery-label">' +
+                  '<input type="checkbox" class="grocery-checkbox" data-item-key="' + escapeHtml(item.key) + '"' + (isChecked ? ' checked' : '') + '>' +
+                  '<span class="grocery-name">' + escapeHtml(item.name) + '</span>' +
+                  '<span class="grocery-qty">' + escapeHtml(qtyDisplay) + '</span>' +
+                '</label>' +
+              '</li>'
+            );
+          }).join('');
+
+          sectionsHtml.push(
+            '<section class="aisle-group">' +
+              '<div class="aisle-header">' +
+                '<h3 class="aisle-name">' + escapeHtml(aisle) + '</h3>' +
+                '<span class="aisle-count">' + items.length + '</span>' +
+              '</div>' +
+              '<ul class="grocery-list">' + itemsHtml + '</ul>' +
+            '</section>'
+          );
+        });
+
+        container.innerHTML = sectionsHtml.join('');
+
+        // Progress UI
+        document.getElementById('progress-text').textContent =
+          checkedCount + ' / ' + totalItems + (checkedCount > 1 ? ' cochés' : ' coché');
+        document.getElementById('mobile-grocery-count').textContent = String(totalItems);
+        const pct = totalItems > 0 ? Math.round((checkedCount / totalItems) * 100) : 0;
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('uncheck-all-btn').disabled = checkedCount === 0;
+
+        // Print summary header & optional 7-day menu
+        const todayStr = new Date().toLocaleDateString('fr-FR', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+        document.getElementById('print-meta').textContent =
+          'Pour ' + state.people + ' ' + personWord + ' · Saison : ' + SEASON_LABELS[state.season] +
+          ' · ' + totalItems + ' ingrédients · Édité le ' + todayStr;
+
+        const printMenuEl = document.getElementById('print-only-menu');
+        printMenuEl.classList.toggle('is-included', state.includeMenuInPrint);
+        document.getElementById('print-menu-list').innerHTML = state.week.map((entry, idx) => {
+          return '<li><strong>' + DAYS[idx] + ' :</strong> ' + escapeHtml(entry.recipe.title) + ' (' + entry.recipe.prepMinutes + ' min)</li>';
+        }).join('');
+      }
+
+      function renderAll() {
+        renderControls();
+        renderWeek();
+        renderShoppingList();
+      }
+
+      // Event Wiring
+      document.getElementById('people-dec').addEventListener('click', function () {
+        if (state.people > 1) {
+          state.people--;
+          persistState();
+          renderAll();
+        }
+      });
+
+      document.getElementById('people-inc').addEventListener('click', function () {
+        if (state.people < 10) {
+          state.people++;
+          persistState();
+          renderAll();
+        }
+      });
+
+      document.querySelectorAll('.season-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+          const nextSeason = btn.dataset.season;
+          if (nextSeason !== state.season) {
+            state.season = nextSeason;
+            generateWeek(false);
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', function () {
+          const tag = chip.dataset.tag;
+          const idx = state.tags.indexOf(tag);
+          if (idx === -1) {
+            state.tags.push(tag);
+          } else {
+            state.tags.splice(idx, 1);
+          }
+          persistState();
+          generateWeek(false);
+          renderAll();
+        });
+      });
+
+      document.getElementById('regenerate-btn').addEventListener('click', function () {
+        generateWeek(false);
+        renderAll();
+      });
+
+      document.getElementById('toggle-all-recipes-btn').addEventListener('click', function () {
+        const allExpanded = state.week.length > 0 && state.week.every(item => state.expandedIds.has(item.recipe.id));
+        if (allExpanded) {
+          state.expandedIds.clear();
+        } else {
+          state.week.forEach(item => state.expandedIds.add(item.recipe.id));
+        }
+        renderWeek();
+      });
+
+      document.getElementById('week-list').addEventListener('click', function (e) {
+        const toggleBtn = e.target.closest('[data-action="toggle-recipe"]');
+        if (toggleBtn) {
+          const id = toggleBtn.dataset.recipeId;
+          if (state.expandedIds.has(id)) {
+            state.expandedIds.delete(id);
+          } else {
+            state.expandedIds.add(id);
+          }
+          renderWeek();
+          return;
+        }
+
+        const swapBtn = e.target.closest('[data-action="swap-day"]');
+        if (swapBtn) {
+          const dayIndex = Number(swapBtn.dataset.dayIndex);
+          swapDayRecipe(dayIndex);
+        }
+      });
+
+      document.getElementById('aisles-container').addEventListener('change', function (e) {
+        const checkbox = e.target.closest('.grocery-checkbox');
+        if (!checkbox) return;
+        const key = checkbox.dataset.itemKey;
+        if (checkbox.checked) {
+          state.checkedItems.add(key);
+        } else {
+          state.checkedItems.delete(key);
+        }
+        persistState();
+        renderShoppingList();
+      });
+
+      document.getElementById('uncheck-all-btn').addEventListener('click', function () {
+        state.checkedItems.clear();
+        persistState();
+        renderShoppingList();
+      });
+
+      document.getElementById('include-menu-print').addEventListener('change', function (e) {
+        state.includeMenuInPrint = Boolean(e.target.checked);
+        persistState();
+        renderShoppingList();
+      });
+
+      document.getElementById('print-btn').addEventListener('click', function () {
+        window.print();
+      });
+
+      // Boot
+      generateWeek(false);
+      renderAll();
+    })();
+  </script>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "194125003d2443e8b018477c5c9fd170"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>
