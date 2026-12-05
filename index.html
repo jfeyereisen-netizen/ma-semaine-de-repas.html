@@ -1079,6 +1079,156 @@
       }
     }
 
+    /* Recipe Search Bar & Results */
+    .recipe-search-wrap {
+      margin-bottom: 18px;
+    }
+
+    .recipe-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 4px 10px 4px 14px;
+      gap: 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .recipe-search-box:focus-within {
+      border-color: var(--sage);
+      box-shadow: 0 0 0 3px rgba(59, 98, 72, 0.12);
+    }
+
+    .recipe-search-icon {
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .recipe-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink);
+      padding: 9px 0;
+      outline: none;
+    }
+
+    .recipe-search-input::placeholder {
+      color: var(--ink-soft);
+    }
+
+    .recipe-search-count {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .recipe-search-count[hidden] {
+      display: none;
+    }
+
+    .recipe-search-clear {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .recipe-search-clear:hover {
+      background: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    .recipe-search-clear[hidden] {
+      display: none;
+    }
+
+    .search-results-box {
+      margin-bottom: 24px;
+      padding: 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .search-results-box[hidden] {
+      display: none;
+    }
+
+    .search-results-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .search-results-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .search-results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-empty {
+      margin: 4px 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .search-assign-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .search-day-select {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+
+    .tag-pill.is-in-week {
+      background: var(--sage-soft);
+      color: var(--sage-hover);
+      border-color: #BFD2C3;
+    }
+
     /* Print Stylesheet */
     @media print {
       @page {
@@ -1094,6 +1244,8 @@
 
       .masthead,
       .menu-column,
+      .recipe-search-wrap,
+      .search-results-box,
       .shopping-progress-wrap,
       .shopping-actions-bar,
       .app-footer,
@@ -1354,6 +1506,28 @@
     <div class="container layout-grid">
       <!-- 7-Day Dinner Column -->
       <section class="menu-column" aria-labelledby="menu-heading">
+        <div class="recipe-search-wrap">
+          <div class="recipe-search-box" role="search">
+            <svg class="recipe-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" id="recipe-search-input" class="recipe-search-input" placeholder="Chercher une recette ou un ingrédient (ex : lotte safran, tarte sucre, pain...)" aria-label="Rechercher une recette par un ou plusieurs mots" autocomplete="off">
+            <span class="recipe-search-count" id="recipe-search-count" hidden></span>
+            <button type="button" class="recipe-search-clear" id="recipe-search-clear" aria-label="Effacer la recherche" title="Effacer (Échap)" hidden>✕</button>
+          </div>
+        </div>
+
+        <section class="search-results-box" id="search-results-box" aria-live="polite" aria-label="Résultats de recherche" hidden>
+          <div class="search-results-header">
+            <div>
+              <h2 class="search-results-title" id="search-results-heading">Résultats de recherche</h2>
+              <div class="section-meta" id="search-results-meta"></div>
+            </div>
+            <button type="button" class="text-link-btn" id="close-search-btn">Fermer la recherche</button>
+          </div>
+          <div class="search-results-list" id="search-results-list"></div>
+        </section>
+
         <div class="section-header">
           <div>
             <h2 class="section-title" id="menu-heading">Dîners de la semaine</h2>
@@ -1878,7 +2052,9 @@
         expandedSweetIds: new Set(),
         selectedSweetIds: new Set(saved && Array.isArray(saved.selectedSweetIds) ? saved.selectedSweetIds : []),
         checkedItems: new Set(saved && Array.isArray(saved.checkedItems) ? saved.checkedItems : []),
-        includeMenuInPrint: saved && typeof saved.includeMenuInPrint === 'boolean' ? saved.includeMenuInPrint : true
+        includeMenuInPrint: saved && typeof saved.includeMenuInPrint === 'boolean' ? saved.includeMenuInPrint : true,
+        searchQuery: '',
+        expandedSearchIds: new Set()
       };
 
       function persistState() {
@@ -2463,14 +2639,289 @@
         document.getElementById('print-menu-list').innerHTML = weekPrintItems.join('');
       }
 
+      function normalizeSearchText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/œ/g, 'oe')
+          .replace(/æ/g, 'ae')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function searchAllRecipes(rawQuery) {
+        const clean = normalizeSearchText(rawQuery).trim();
+        if (!clean) return [];
+        const tokens = clean.split(/\s+/).filter(Boolean);
+        if (!tokens.length) return [];
+
+        const results = [];
+
+        RECIPES.forEach(r => {
+          const titleNorm = normalizeSearchText(r.title);
+          const ingText = (r.ingredients || []).map(i => i.name).join(' ');
+          const tagText = (r.tags || []).map(t => TAG_LABELS[t] || t).join(' ');
+          const haystack = normalizeSearchText([r.title, r.summary, ingText, (r.steps || []).join(' '), tagText].join(' '));
+          const allMatch = tokens.every(tok => haystack.indexOf(tok) !== -1);
+          if (!allMatch) return;
+
+          const titleMatches = tokens.filter(tok => titleNorm.indexOf(tok) !== -1).length;
+          results.push({ kind: 'savory', recipe: r, score: titleMatches * 10 + (titleMatches === tokens.length ? 20 : 0) });
+        });
+
+        SWEET_RECIPES.forEach(r => {
+          const titleNorm = normalizeSearchText(r.title);
+          const ingText = (r.ingredients || []).map(i => i.name).join(' ');
+          const haystack = normalizeSearchText([r.title, r.summary, r.categoryLabel, r.sourcePage, ingText, (r.steps || []).join(' ')].join(' '));
+          const allMatch = tokens.every(tok => haystack.indexOf(tok) !== -1);
+          if (!allMatch) return;
+
+          const titleMatches = tokens.filter(tok => titleNorm.indexOf(tok) !== -1).length;
+          results.push({ kind: 'sweet', recipe: r, score: titleMatches * 10 + (titleMatches === tokens.length ? 20 : 0) });
+        });
+
+        results.sort((a, b) => b.score - a.score || a.recipe.title.localeCompare(b.recipe.title, 'fr'));
+        return results;
+      }
+
+      function renderSearchResults() {
+        const inputEl = document.getElementById('recipe-search-input');
+        const countEl = document.getElementById('recipe-search-count');
+        const clearEl = document.getElementById('recipe-search-clear');
+        const boxEl = document.getElementById('search-results-box');
+        const listEl = document.getElementById('search-results-list');
+        const metaEl = document.getElementById('search-results-meta');
+        if (!boxEl || !listEl) return;
+
+        const trimmed = state.searchQuery.trim();
+        if (inputEl && inputEl.value !== state.searchQuery) {
+          inputEl.value = state.searchQuery;
+        }
+
+        if (!trimmed) {
+          boxEl.hidden = true;
+          if (countEl) countEl.hidden = true;
+          if (clearEl) clearEl.hidden = true;
+          listEl.innerHTML = '';
+          return;
+        }
+
+        const matches = searchAllRecipes(trimmed);
+        const savoryCount = matches.filter(m => m.kind === 'savory').length;
+        const sweetCount = matches.length - savoryCount;
+
+        boxEl.hidden = false;
+        if (clearEl) clearEl.hidden = false;
+        if (countEl) {
+          countEl.hidden = false;
+          countEl.textContent = matches.length + (matches.length > 1 ? ' résultats' : ' résultat');
+        }
+        if (metaEl) {
+          metaEl.textContent = matches.length === 0
+            ? 'Aucun plat ni recette du carnet ne correspond à « ' + trimmed + ' »'
+            : matches.length + (matches.length > 1 ? ' recettes trouvées' : ' recette trouvée') +
+              ' (' + savoryCount + ' ' + (savoryCount > 1 ? 'plats' : 'plat') + ' · ' + sweetCount + ' carnet)';
+        }
+
+        if (matches.length === 0) {
+          listEl.innerHTML = '<p class="search-empty">Aucune recette trouvée pour « ' + escapeHtml(trimmed) + ' ». Essayez un autre mot-clé (ex. : poulet, lotte, tarte, courgette, gaufres, pain).</p>';
+          return;
+        }
+
+        const personWord = state.people > 1 ? 'personnes' : 'personne';
+        const weekDayById = new Map();
+        state.week.forEach((entry, idx) => {
+          weekDayById.set(entry.recipe.id, DAYS[idx]);
+        });
+
+        listEl.innerHTML = matches.map((m, idx) => {
+          const r = m.recipe;
+          const searchKey = m.kind + ':' + r.id;
+          const isExpanded = state.expandedSearchIds.has(searchKey);
+          const drawerId = 'search-drawer-' + idx;
+          const stepsHtml = (r.steps || []).map(step => '<li>' + escapeHtml(step) + '</li>').join('');
+
+          if (m.kind === 'savory') {
+            const plannedDay = weekDayById.get(r.id);
+            const tagsHtml = (r.tags || []).map(tag => {
+              const label = TAG_LABELS[tag] || tag;
+              const cls = tag === 'famille' ? 'tag-pill is-family' : (tag === 'mes_emails' ? 'tag-pill is-email' : 'tag-pill');
+              return '<span class="' + cls + '">' + escapeHtml(label) + '</span>';
+            }).join('') + (plannedDay ? '<span class="tag-pill is-in-week">✓ Prévu ' + escapeHtml(plannedDay) + '</span>' : '');
+
+            const ingHtml = (r.ingredients || []).map(ing => {
+              const qtyText = formatQuantity(Number(ing.qtyPerPerson) * state.people, ing.unit);
+              return '<li><span>' + escapeHtml(ing.name) + '</span><span class="ing-qty">' + escapeHtml(qtyText) + '</span></li>';
+            }).join('');
+
+            const dayOptionsHtml = DAYS.map((d, dIdx) => '<option value="' + dIdx + '">' + d + '</option>').join('');
+
+            return (
+              '<article class="day-card">' +
+                '<div class="day-card-head">' +
+                  '<div class="day-label-wrap">' +
+                    '<span class="tag-pill">Plat de la semaine</span>' +
+                    '<span class="prep-badge" title="Temps de préparation">' +
+                      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+                      escapeHtml(r.prepMinutes) + ' min' +
+                    '</span>' +
+                  '</div>' +
+                  '<div class="tag-list">' + tagsHtml + '</div>' +
+                '</div>' +
+                '<h3 class="dish-title">' + escapeHtml(r.title) + '</h3>' +
+                '<p class="dish-summary">' + escapeHtml(r.summary) + '</p>' +
+                '<div class="day-card-actions">' +
+                  '<button type="button" class="btn-recipe-toggle" data-action="toggle-search-recipe" data-search-key="' + escapeHtml(searchKey) + '" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" aria-controls="' + drawerId + '">' +
+                    '<span>' + (isExpanded ? 'Masquer la recette' : 'Voir la recette') + '</span>' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
+                  '</button>' +
+                  '<div class="search-assign-group">' +
+                    '<select class="search-day-select" aria-label="Choisir le jour pour ' + escapeHtml(r.title) + '">' + dayOptionsHtml + '</select>' +
+                    '<button type="button" class="btn-swap" data-action="assign-search-day" data-recipe-id="' + escapeHtml(r.id) + '">Mettre au menu</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="recipe-drawer" id="' + drawerId + '"' + (isExpanded ? '' : ' hidden') + '>' +
+                  '<div class="recipe-grid">' +
+                    '<div>' +
+                      '<h4 class="recipe-subhead">Ingrédients (' + state.people + ' ' + personWord + ')</h4>' +
+                      '<ul class="recipe-ingredients">' + ingHtml + '</ul>' +
+                    '</div>' +
+                    '<div>' +
+                      '<h4 class="recipe-subhead">Préparation</h4>' +
+                      '<ol class="recipe-steps">' + stepsHtml + '</ol>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</article>'
+            );
+          }
+
+          const isAdded = state.selectedSweetIds.has(r.id);
+          const ingHtml = (r.ingredients || []).map(ing => {
+            const qtyText = formatQuantity(Number(ing.qty), ing.unit);
+            return '<li><span>' + escapeHtml(ing.name) + '</span><span class="ing-qty">' + escapeHtml(qtyText) + '</span></li>';
+          }).join('');
+
+          return (
+            '<article class="carnet-card' + (isAdded ? ' is-in-list' : '') + '">' +
+              '<div class="day-card-head">' +
+                '<div class="day-label-wrap">' +
+                  '<span class="tag-pill is-family">' + escapeHtml(r.categoryLabel) + '</span>' +
+                  '<span class="prep-badge" title="Temps estimé">' +
+                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+                    escapeHtml(r.prepMinutes) + ' min' +
+                  '</span>' +
+                '</div>' +
+                '<div class="tag-list"><span class="carnet-origin">' + escapeHtml(r.sourcePage) + '</span></div>' +
+              '</div>' +
+              '<h3 class="dish-title">' + escapeHtml(r.title) + '</h3>' +
+              '<p class="dish-summary">' + escapeHtml(r.summary) + '</p>' +
+              '<div class="day-card-actions">' +
+                '<button type="button" class="btn-recipe-toggle" data-action="toggle-search-recipe" data-search-key="' + escapeHtml(searchKey) + '" aria-expanded="' + (isExpanded ? 'true' : 'false') + '" aria-controls="' + drawerId + '">' +
+                  '<span>' + (isExpanded ? 'Masquer la recette' : 'Voir la recette') + '</span>' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>' +
+                '</button>' +
+                '<button type="button" class="btn-add-grocery' + (isAdded ? ' is-added' : '') + '" data-action="toggle-sweet-grocery" data-sweet-id="' + escapeHtml(r.id) + '" aria-pressed="' + (isAdded ? 'true' : 'false') + '">' +
+                  (isAdded ? '✓ Ajouté aux courses' : '+ Ajouter aux courses') +
+                '</button>' +
+              '</div>' +
+              '<div class="recipe-drawer" id="' + drawerId + '"' + (isExpanded ? '' : ' hidden') + '>' +
+                '<div class="recipe-grid">' +
+                  '<div>' +
+                    '<h4 class="recipe-subhead">Ingrédients (' + escapeHtml(r.yieldLabel) + ')</h4>' +
+                    '<ul class="recipe-ingredients">' + ingHtml + '</ul>' +
+                  '</div>' +
+                  '<div>' +
+                    '<h4 class="recipe-subhead">Préparation</h4>' +
+                    '<ol class="recipe-steps">' + stepsHtml + '</ol>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
       function renderAll() {
         renderControls();
+        renderSearchResults();
         renderWeek();
         renderCarnet();
         renderShoppingList();
       }
 
       // Event Wiring
+      const searchInputEl = document.getElementById('recipe-search-input');
+      if (searchInputEl) {
+        searchInputEl.addEventListener('input', function (e) {
+          state.searchQuery = e.target.value;
+          renderSearchResults();
+        });
+        searchInputEl.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && state.searchQuery) {
+            state.searchQuery = '';
+            renderSearchResults();
+          }
+        });
+      }
+
+      function clearSearchQuery() {
+        state.searchQuery = '';
+        renderSearchResults();
+        if (searchInputEl) searchInputEl.focus();
+      }
+
+      const searchClearEl = document.getElementById('recipe-search-clear');
+      if (searchClearEl) searchClearEl.addEventListener('click', clearSearchQuery);
+
+      const closeSearchEl = document.getElementById('close-search-btn');
+      if (closeSearchEl) closeSearchEl.addEventListener('click', clearSearchQuery);
+
+      const searchResultsListEl = document.getElementById('search-results-list');
+      if (searchResultsListEl) {
+        searchResultsListEl.addEventListener('click', function (e) {
+          const toggleBtn = e.target.closest('[data-action="toggle-search-recipe"]');
+          if (toggleBtn) {
+            const key = toggleBtn.dataset.searchKey;
+            if (state.expandedSearchIds.has(key)) {
+              state.expandedSearchIds.delete(key);
+            } else {
+              state.expandedSearchIds.add(key);
+            }
+            renderSearchResults();
+            return;
+          }
+
+          const assignBtn = e.target.closest('[data-action="assign-search-day"]');
+          if (assignBtn) {
+            const recipeId = assignBtn.dataset.recipeId;
+            const recipe = RECIPES.find(r => r.id === recipeId);
+            const group = assignBtn.closest('.search-assign-group');
+            const selectEl = group ? group.querySelector('.search-day-select') : null;
+            const dayIdx = selectEl ? Number(selectEl.value) : 0;
+            if (recipe && Number.isInteger(dayIdx) && dayIdx >= 0 && dayIdx < state.week.length) {
+              state.week[dayIdx] = { recipe: recipe, isFallback: false };
+              state.expandedIds.add(recipe.id);
+              renderAll();
+            }
+            return;
+          }
+
+          const addBtn = e.target.closest('[data-action="toggle-sweet-grocery"]');
+          if (addBtn) {
+            const id = addBtn.dataset.sweetId;
+            if (state.selectedSweetIds.has(id)) {
+              state.selectedSweetIds.delete(id);
+            } else {
+              state.selectedSweetIds.add(id);
+            }
+            persistState();
+            renderSearchResults();
+            renderCarnet();
+            renderShoppingList();
+          }
+        });
+      }
+
       document.getElementById('people-dec').addEventListener('click', function () {
         if (state.people > 1) {
           state.people--;
@@ -2591,6 +3042,7 @@
             state.selectedSweetIds.add(id);
           }
           persistState();
+          renderSearchResults();
           renderCarnet();
           renderShoppingList();
         }
